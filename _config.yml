@@ -1,0 +1,40 @@
+title: "FounderTools"
+description: "Architecture, documentation, and deployment templates for the Founder multi-parent study suite"
+url: "https://byandell-sysgen.github.io"
+baseurl: "/FounderTools"
+permalink: pretty
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-remote-theme
+  - jekyll-redirect-from
+
+relative_links:
+  enabled: true
+  collections: true
+
+nav_external_links:
+  - title: FounderTools on GitHub
+    url: https://github.com/byandell-sysgen/FounderTools
+    hide_icon: false
+    opens_in_new_tab: true
+
+remote_theme: just-the-docs/just-the-docs
+
+mermaid:
+  version: "10.9.1"
+
+exclude:
+  - "AGENTS.md"
+  - "chats/"
+  - "**/Dockerfile"
+  - "**/*.sh"
+  - "**/*.R"
+  - "**/.env.example"
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
