@@ -170,4 +170,5 @@ defaults:
 - Created `_config.yml`, `README.md`, `AGENTS.md`, `suite/` (`README.md`, `architecture.md`, `packages.md`), `storage/` (`README.md`, `s3_layout.md`, `data_prep.md`), `deploy/posit_connect/` (`README.md`, `app_template.R`), `deploy/docker/` (`README.md`, `Dockerfile`, `entrypoint.sh`, `launch_Rshiny.sh`, `.env.example`), and `roadmap/README.md`.
 - Verified all 12 site Markdown files pass YAML frontmatter, `has_children` / `parent` matching, `nav_order` uniqueness, single `# H1` heading, and relative link checks.
 - Verified `deploy/` templates are strictly study-agnostic (no study names or credentials) and shell scripts pass `bash -n`.
-- Ready for manual `git commit` / `git push` and enabling GitHub Pages (`main` branch, root `/`).
+- Promoted `FounderTools` from *(planned)* to *(active)* in `DocumentTools/github/design.md` with its live site and GitHub links.
+- Ready for manual `git commit` / `git push` (in both `FounderTools` and `DocumentTools`) and enabling GitHub Pages (`main` branch, root `/`).
