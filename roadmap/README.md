@@ -24,7 +24,7 @@ flowchart LR
 - Optionally update `DocumentTools/github/design.md` to promote `FounderTools` from *(planned)* to *(active)*.
 - **Verify**: Markdown link audit (`check-links` skill), single `# H1` and 3-level Just-the-Docs frontmatter check (`refactor-docs` conventions), and study-agnostic template audit.
 
-## Phase 2: Build `byandell-sysgen/FounderData` R Package
+## Phase 2: Build `byandell-sysgen/FounderData` R Package *(Completed)*
 
 - Create package scaffold (`DESCRIPTION`, `NAMESPACE`, `AGENTS.md`, `R/`, `tests/testthat/`, `inst/scripts/`).
 - Add `fst`, `data.table`, `paws.storage`, `filelock`, and `foundr` to `Imports`; `future`, `future.apply`, `promises`, and `testthat` to `Suggests`.

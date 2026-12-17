@@ -226,4 +226,21 @@ Target: **0 errors, 0 warnings** (and 0 unexpected notes).
 ## 6. Phase 2 Execution Log & Decisions
 
 - Created and cloned `byandell-sysgen/FounderData` locally at `~/Documents/GitHub/byandell-sysgen/FounderData`.
-- *(Next: add `FounderData` to the workspace, craft `FounderData/AGENTS.md`, scaffold package files, implement `R/` + `tests/`, and verify with `devtools::check()`.)*
+- Crafted `FounderData/AGENTS.md` using the `agents-craft` skill (CRAFT framework, excluded in `.Rbuildignore`).
+- Scaffolded `DESCRIPTION`, `LICENSE` (MIT), `README.md`, `.Rbuildignore`, `.gitignore`, and `R/FounderData-package.R`.
+- Implemented all 8 core R modules plus CLI wrapper with explicit `pkg::func()` namespacing and `roxygen2` markdown documentation:
+  - `R/config.R`: `foundr_config()`, `foundr_config_refresh()`, `print.foundr_config()`.
+  - `R/s3_io.R`: per-PID `paws.storage::s3()` client, `s3_head()`, `s3_get_to_path()`, `s3_list()`.
+  - `R/s3_cache.R`: `filelock`-guarded `.foundr_cache_index.rds`, `cache_path_for_key()`, `cache_get()`, `cache_put()`, `cache_touch()`, `cache_pin()`, and `.evict_lru_locked()`.
+  - `R/data_source.R`: `local_path()`, `data_exists()`, `as_rel_key()`, `resolve_data_path()`, and ETag freshness logic (`never` / `on_stale` / `always`).
+  - `R/fst_rows.R`: `create_fst_rows_index()`, `read_fst_traits()` with adjacent-range coalescing and per-process sidecar memoization.
+  - `R/prewarm.R`: `prewarm_on_boot()` with optional `future.apply::future_lapply()` parallel prefetch.
+  - `R/data_provider.R`: `foundrStore()`, `is_foundr_store()`, `print.foundr_store()`, and dual-mode `get_dataset_names()`, `get_order_terms()`, `get_timetraits()`, `get_trait_stats()`, `get_trait_signal()`, `get_trait_data()`, `get_trait_module()`.
+  - `R/build_fst_store.R` & `inst/scripts/prepare_foundr_fst.R`: `foundr_build_fst_store()` and generic CLI wrapper (`--input`, `--output`, `--datasets`, `--compress`, `--help-path`, `--dry-run`).
+- Added hermetic offline test suite `tests/testthat/test-data-layer.R` covering all 7 test areas.
+- **Verification**:
+  - `devtools::document()`: generated `NAMESPACE` and 25 `.Rd` files cleanly.
+  - `devtools::test()`: **101 passed, 0 failed, 0 warnings, 0 skipped**.
+  - `devtools::check()`: **0 errors, 0 warnings, 0 notes**.
+  - `Rscript inst/scripts/prepare_foundr_fst.R --help`: verified clean CLI usage output.
+- Ready for manual `git add` / `git commit` / `git push` in `FounderData` (and `FounderTools`), then proceeding to Phase 3 (`foundrShiny` migration).
