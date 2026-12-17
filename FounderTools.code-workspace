@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "name": "FounderTools (Metarepo)",
+      "path": "."
+    },
+    {
+      "name": "FounderData",
+      "path": "../FounderData"
+    },
+    {
+      "name": "foundr",
+      "path": "../foundr"
+    },
+    {
+      "name": "foundrShiny",
+      "path": "../foundrShiny"
+    },
+    {
+      "name": "foundrHarmony",
+      "path": "../foundrHarmony"
+    }
+  ],
+  "settings": {}
+}

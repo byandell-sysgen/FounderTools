@@ -27,6 +27,7 @@ mermaid:
 exclude:
   - "AGENTS.md"
   - "chats/"
+  - "*.code-workspace"
   - "**/Dockerfile"
   - "**/*.sh"
   - "**/*.R"
