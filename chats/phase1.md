@@ -1,6 +1,7 @@
 # Phase 1: Scaffold `byandell-sysgen/FounderTools` Metarepo
 
 `byandell-sysgen/FounderTools` serves two roles:
+
 1. **Explaining repo for the Founder suite**: A public Just-the-Docs GitHub Pages site (`https://byandell-sysgen.github.io/FounderTools/`) introducing the multi-parent founder study ecosystem, explaining how the packages and study repos fit together, and linking to each repo and deployed app.
 2. **Suite manager (lightweight metarepo)**: Coordinates cross-repo architecture, `AGENTS.md` rules, shared S3/FST storage conventions, generic Posit Connect & Docker deployment templates, and the 5-phase migration roadmap (per [Design a GitHub Repo](https://byandell.github.io/DocumentTools/github/design/)).
 
@@ -31,17 +32,19 @@ gh repo create byandell-sysgen/FounderTools --public --clone
 1. Open <https://github.com/organizations/byandell-sysgen/repositories/new> (or click **+** → **New repository** and select **Owner: `byandell-sysgen`**).
 2. Name it **`FounderTools`**, set it to **Public**, and leave it empty (no README or `.gitignore` needed).
 3. Clone it locally:
+
    ```bash
    cd ~/Documents/GitHub/byandell-sysgen
    git clone https://github.com/byandell-sysgen/FounderTools.git
    ```
+
    *(Or `git clone git@github.com:byandell-sysgen/FounderTools.git` if using SSH.)*
 
 ---
 
 ## 2. Make `FounderTools` Your Primary Workspace
 
-Open `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary active workspace for all future Founder suite development. Rather than working out of `foundrShiny` and adding `FounderTools` on the side, reverse the workflow: coordinate from `FounderTools` and add sibling repositories (`foundr`, `foundrData`, `foundrShiny`, `foundrHarmony`, `FounderCalciumStudy`, `FounderDietStudy`, etc.) to a multi-folder workspace as needed for each migration phase.
+Open `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary active workspace for all future Founder suite development. Rather than working out of `foundrShiny` and adding `FounderTools` on the side, reverse the workflow: coordinate from `FounderTools` and add sibling repositories (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`, `FounderCalciumStudy`, `FounderDietStudy`, etc.) to a multi-folder workspace as needed for each migration phase.
 
 ### Craft `AGENTS.md` First
 
@@ -55,7 +58,7 @@ After moving the planning chats (`phase1.md`, `streamline.md`) from `../foundrSh
 
 - Created [AGENTS.md](../AGENTS.md) (28 lines) using the `agents-craft` skill (CRAFT framework: `Context`, `Role`, `Action & Verification`, `Format & Conventions`, `Tone & Collaboration`).
 - Added `nav_exclude: true` YAML frontmatter for Just-the-Docs and avoided duplicating universal rules from `~/.agents/AGENTS.md`.
-- Documented suite boundaries (`foundrData`, `foundrShiny`, `foundrHarmony`, study repos), study-agnostic `deploy/` template rules (`FOUNDR_*` / `AWS_*` env vars, `<StudyPrefix>/` placeholders), and Jekyll exclusions (`AGENTS.md`, `chats/`, and template files).
+- Documented suite boundaries (`FounderData`, `foundrShiny`, `foundrHarmony`, study repos), study-agnostic `deploy/` template rules (`FOUNDER_*` / `AWS_*` env vars, `<StudyPrefix>/` placeholders), and Jekyll exclusions (`AGENTS.md`, `chats/`, and template files).
 - Verified 28 lines and a single `# H1` heading (`# AGENTS.md — FounderTools`).
 
 ---
@@ -75,20 +78,20 @@ FounderTools/
 ├── suite/
 │   ├── README.md                # Section landing (nav_order: 1): Founder Suite Packages & Studies
 │   ├── architecture.md          # Dependency graph, responsibility matrix, FST/S3 data flow
-│   └── packages.md              # Explaining guide: foundr, foundrData, foundrShiny, foundrHarmony, studies
+│   └── packages.md              # Explaining guide: foundr, FounderData, foundrShiny, foundrHarmony, studies
 ├── storage/
 │   ├── README.md                # Section landing (nav_order: 2): S3 & FST Data Layer
-│   ├── s3_layout.md             # Shared bucket layout, FOUNDR_* env vars, IAM policy template
+│   ├── s3_layout.md             # Shared bucket layout, FOUNDER_* env vars, IAM policy template
 │   └── data_prep.md             # Harmonization -> foundr_build_fst_store() -> aws s3 sync / rclone
 ├── deploy/
 │   ├── README.md                # Section landing (nav_order: 3): Deployment Templates
 │   ├── posit_connect/
 │   │   ├── README.md            # Posit Connect guide (renv, writeManifest, Vars table)
-│   │   └── app_template.R       # Study-agnostic app.R wiring foundrData + foundrShiny
+│   │   └── app_template.R       # Study-agnostic app.R wiring FounderData + foundrShiny
 │   └── docker/
 │       ├── README.md            # Docker deployment guide
-│       ├── Dockerfile           # Generic Shiny Server (rocker/shiny-verse:4.4) + foundrData/foundrShiny
-│       ├── entrypoint.sh        # Propagates FOUNDR_* / AWS_* to .Renviron & sets /cache perms
+│       ├── Dockerfile           # Generic Shiny Server (rocker/shiny-verse:4.4) + FounderData/foundrShiny
+│       ├── entrypoint.sh        # Propagates FOUNDER_* / AWS_* to .Renviron & sets /cache perms
 │       ├── launch_Rshiny.sh
 │       └── .env.example         # Template env file with <StudyPrefix>/ placeholder
 └── roadmap/
@@ -96,6 +99,7 @@ FounderTools/
 ```
 
 **Why `chats/` lives at repo root (`FounderTools/chats/`)**:
+
 - Keeps internal planning notes and per-phase logs (`streamline.md`, `phase1.md`, future `phase2.md`–`phase5.md`) cleanly separated from public Just-the-Docs sections (`suite/`, `storage/`, `deploy/`, `roadmap/`).
 - Sits alongside `AGENTS.md` as a top-level metarepo artifact and is excluded from GitHub Pages builds with a single `- "chats/"` entry in `_config.yml`.
 
@@ -158,15 +162,17 @@ defaults:
 ## 5. Phase 1 Execution Log & Decisions
 
 ### Decisions Confirmed During Scaffolding
+
 - **Workspace direction**: `FounderTools` is the primary workspace for all future Founder suite development; sibling repos are added to a multi-folder workspace alongside `FounderTools` as needed.
 - **`chats/` placement**: Kept at repo root (`FounderTools/chats/`) and excluded from Jekyll builds via `_config.yml`.
 - **GitHub organization split**:
-  - `byandell-sysgen`: `FounderTools` and all `foundr*` R packages (`foundr`, `foundrData`, `foundrShiny`, `foundrHarmony`).
+  - `byandell-sysgen`: `FounderTools` and the core R packages (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`).
   - `AttieLab-Systems-Genetics`: `Founder*` study repositories (`FounderCalciumStudy`, `FounderDietStudy`).
 - **Deployed app URLs**: Deferred as placeholders in `README.md` and `suite/packages.md` until Phases 4–5 deployments go live.
 - **Docker base image**: Pinned to `rocker/shiny-verse:4.4` in `deploy/docker/Dockerfile`.
 
 ### Scaffolding & Audit Results
+
 - Created `_config.yml`, `README.md`, `AGENTS.md`, `suite/` (`README.md`, `architecture.md`, `packages.md`), `storage/` (`README.md`, `s3_layout.md`, `data_prep.md`), `deploy/posit_connect/` (`README.md`, `app_template.R`), `deploy/docker/` (`README.md`, `Dockerfile`, `entrypoint.sh`, `launch_Rshiny.sh`, `.env.example`), and `roadmap/README.md`.
 - Verified all 12 site Markdown files pass YAML frontmatter, `has_children` / `parent` matching, `nav_order` uniqueness, single `# H1` heading, and relative link checks.
 - Verified `deploy/` templates are strictly study-agnostic (no study names or credentials) and shell scripts pass `bash -n`.

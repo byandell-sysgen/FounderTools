@@ -6,16 +6,16 @@ nav_order: 2
 
 # Data Preparation & Sync
 
-Data preparation runs inside each **study repository** (e.g., `FounderCalciumStudy`, `FounderDietStudy`) using `foundrHarmony` and `foundrData::foundr_build_fst_store()`. Keeping the writer (`foundr_build_fst_store()`) and reader (`foundrStore()`, `read_fst_traits()`) in `foundrData` guarantees schema parity without requiring Shiny packages in data-prep environments.
+Data preparation runs inside each **study repository** (e.g., `FounderCalciumStudy`, `FounderDietStudy`) using `foundrHarmony` and `FounderData::foundr_build_fst_store()`. Keeping the writer (`foundr_build_fst_store()`) and reader (`foundrStore()`, `read_fst_traits()`) in `FounderData` guarantees schema parity without requiring Shiny packages in data-prep environments.
 
 ## End-to-End Workflow
 
 ```mermaid
 flowchart LR
   RAW["Raw Study Data"] --> HARM["foundrHarmony / Study Harmonization"]
-  HARM --> BUILD["foundrData::foundr_build_fst_store()"]
+  HARM --> BUILD["FounderData::foundr_build_fst_store()"]
   BUILD --> STAGE["Local Staging Dir (staging/<StudyPrefix>/)"]
-  STAGE --> LOCAL["Local Smoke Test (FOUNDR_DATA_BACKEND=local)"]
+  STAGE --> LOCAL["Local Smoke Test (FOUNDER_DATA_BACKEND=local)"]
   STAGE --> SYNC["aws s3 sync / rclone sync"]
   SYNC --> S3["Shared S3 Bucket (<StudyPrefix>/)"]
 ```
@@ -25,7 +25,7 @@ flowchart LR
 After harmonization produces `traitData`, `traitSignal`, `traitStats` (and optional `traitModule`, `datasets`, and `help.md`), emit the standardized FST store to a local staging directory:
 
 ```r
-foundrData::foundr_build_fst_store(
+FounderData::foundr_build_fst_store(
   traitData   = traitData,
   traitSignal = traitSignal,
   traitStats  = traitStats,
@@ -37,10 +37,10 @@ foundrData::foundr_build_fst_store(
 )
 ```
 
-For batch or scripted conversion from existing `.rds` files, `foundrData` also ships a generic CLI wrapper (`inst/scripts/prepare_foundr_fst.R`) supporting `--dry-run` and `--datasets`:
+For batch or scripted conversion from existing `.rds` files, `FounderData` also ships a generic CLI wrapper (`inst/scripts/prepare_foundr_fst.R`) supporting `--dry-run` and `--datasets`:
 
 ```bash
-Rscript -e 'system.file("scripts/prepare_foundr_fst.R", package = "foundrData")'
+Rscript -e 'system.file("scripts/prepare_foundr_fst.R", package = "FounderData")'
 Rscript /path/to/prepare_foundr_fst.R \
   --input-dir path/to/harmonized_rds \
   --output-dir staging/<StudyPrefix> \
@@ -49,15 +49,15 @@ Rscript /path/to/prepare_foundr_fst.R \
 
 ## 2. Validate Locally Before Uploading
 
-Before syncing to S3, verify the staged store with `FOUNDR_DATA_BACKEND=local`:
+Before syncing to S3, verify the staged store with `FOUNDER_DATA_BACKEND=local`:
 
 ```bash
-FOUNDR_DATA_BACKEND=local \
-FOUNDR_DATA_ROOT=staging/<StudyPrefix> \
+FOUNDER_DATA_BACKEND=local \
+FOUNDER_DATA_ROOT=staging/<StudyPrefix> \
 Rscript -e '
-  store <- foundrData::foundrStore()
-  print(foundrData::get_dataset_names(store))
-  print(foundrData::get_order_terms(store))
+  store <- FounderData::foundrStore()
+  print(FounderData::get_dataset_names(store))
+  print(FounderData::get_order_terms(store))
 '
 ```
 
@@ -93,7 +93,7 @@ rclone sync staging/<StudyPrefix>/ <rclone_remote>:<SHARED_BUCKET>/<StudyPrefix>
 
 ## 4. Verify S3 Freshness & ETag Refresh
 
-After syncing updated data, apps running with `FOUNDR_ETAG_CHECK_MODE=on_stale` automatically refresh cached objects once `FOUNDR_ETAG_CHECK_TTL_SECONDS` (default `600` seconds) elapses. For immediate verification in a local test session, set `FOUNDR_ETAG_CHECK_MODE=always`.
+After syncing updated data, apps running with `FOUNDER_ETAG_CHECK_MODE=on_stale` automatically refresh cached objects once `FOUNDER_ETAG_CHECK_TTL_SECONDS` (default `600` seconds) elapses. For immediate verification in a local test session, set `FOUNDER_ETAG_CHECK_MODE=always`.
 
 ## Related Pages
 

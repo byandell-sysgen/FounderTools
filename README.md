@@ -16,7 +16,7 @@ The suite separates reusable R packages (`byandell-sysgen/foundr*`), study-speci
 | --- | --- | --- | --- |
 | [FounderTools](https://github.com/byandell-sysgen/FounderTools) | `byandell-sysgen` | Suite docs, S3 conventions, generic deployment templates, roadmap | Active |
 | [foundr](https://github.com/byandell-sysgen/foundr) | `byandell-sysgen` | Core statistical analysis, contrasts, and plotting | Active |
-| `foundrData` | `byandell-sysgen` | S3/local I/O, LRU disk cache, FST row slicing, store builder | Planned (Phase 2) |
+| `FounderData` | `byandell-sysgen` | S3/local I/O, LRU disk cache, FST row slicing, store builder | Planned (Phase 2) |
 | [foundrShiny](https://github.com/byandell-sysgen/foundrShiny) | `byandell-sysgen` | Modular `bslib` Shiny UI and reactive servers | Active (Phase 3 migration) |
 | [foundrHarmony](https://github.com/byandell-sysgen/foundrHarmony) | `byandell-sysgen` | Data harmonization pipelines for multi-omics founder traits | Active |
 | [FounderCalciumStudy](https://github.com/AttieLab-Systems-Genetics/FounderCalciumStudy) | `AttieLab-Systems-Genetics` | Pilot study harmonization and Shiny app deployment | Active (Phase 4 pilot) |
@@ -27,7 +27,7 @@ The suite separates reusable R packages (`byandell-sysgen/foundr*`), study-speci
 ## Documentation Sections
 
 - [Founder Suite](suite/README.md) — Suite dependency architecture, responsibility matrix, and package/study guide.
-- [S3 & FST Data Layer](storage/README.md) — Shared S3 bucket layout, `FOUNDR_*` environment variables, IAM policy template, and FST data preparation workflow.
+- [S3 & FST Data Layer](storage/README.md) — Shared S3 bucket layout, `FOUNDER_*` environment variables, IAM policy template, and FST data preparation workflow.
 - [Deployment Templates](deploy/README.md) — Study-agnostic templates for [Posit Connect](deploy/posit_connect/README.md) and [Docker](deploy/docker/README.md).
 - [Migration Roadmap](roadmap/README.md) — Phased implementation plan and verification checklist from `FounderTools` scaffolding through study scale-up.
 

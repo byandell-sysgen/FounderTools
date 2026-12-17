@@ -1,23 +1,23 @@
 # Study-agnostic Shiny app template for Posit Connect or Shiny Server.
 # Copy into <StudyRepo>/deploy/<AppName>/app.R and customize `title` and `customSettings`.
-# Configure storage via FOUNDR_* and AWS_* environment variables (never hardcode secrets).
+# Configure storage via FOUNDER_* and AWS_* environment variables (never hardcode secrets).
 
 library(shiny)
-library(foundrData)
+library(FounderData)
 library(foundrShiny)
 
 options(shiny.sanitize.errors = FALSE)
 
-# Prewarm small pinned metadata from S3 (no-op when FOUNDR_DATA_BACKEND = "local")
-foundrData::prewarm_on_boot()
-store <- foundrData::foundrStore()
+# Prewarm small pinned metadata from S3 (no-op when FOUNDER_DATA_BACKEND = "local")
+FounderData::prewarm_on_boot()
+store <- FounderData::foundrStore()
 
 customSettings <- list(
-  help      = foundrData::local_path("help.md", must_exist = FALSE),
+  help      = FounderData::local_path("help.md", must_exist = FALSE),
   condition = "condition",   # study-specific (e.g., "diet", "condition")
   group     = "module",      # study-specific (optional; set NULL if unused)
   entrykey  = "Founder",     # study-specific (optional)
-  dataset   = readRDS(foundrData::local_path("datasets.rds"))
+  dataset   = readRDS(FounderData::local_path("datasets.rds"))
 )
 
 title <- "Founder Study Explorer"
