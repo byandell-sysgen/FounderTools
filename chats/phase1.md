@@ -44,7 +44,7 @@ gh repo create byandell-sysgen/FounderTools --public --clone
 
 ## 2. Make `FounderTools` Your Primary Workspace
 
-Open `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary active workspace for all future Founder suite development. Rather than working out of `foundrShiny` and adding `FounderTools` on the side, reverse the workflow: coordinate from `FounderTools` and add sibling repositories (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`, `FounderCalciumStudy`, `FounderDietStudy`, etc.) to a multi-folder workspace as needed for each migration phase.
+Open `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary active workspace for all future Founder suite development. Rather than working out of `foundrShiny` and adding `FounderTools` on the side, reverse the workflow: coordinate from `FounderTools` and add sibling repositories (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`, `FounderCalciumStudy`, `FounderDietStudy`, etc.) to a multi-folder workspace (**File → Add Folder to Workspace...**, or open [FounderTools.code-workspace](../FounderTools.code-workspace), added in Phase 2) as needed for each migration phase.
 
 ### Craft `AGENTS.md` First
 

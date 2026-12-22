@@ -36,7 +36,10 @@ gh repo create byandell-sysgen/FounderData --public --clone
 
 ### Multi-Folder Workspace Setup
 
-Keep `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary workspace and add `~/Documents/GitHub/byandell-sysgen/FounderData` (and optionally `foundr` for reference) as sibling workspace folders during Phase 2 development.
+Keep `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary workspace and add sibling repositories to a multi-folder workspace:
+
+- **In Antigravity IDE / VS Code**: Open **File → Add Folder to Workspace...** (or `⌘⇧P` → **Workspaces: Add Folder to Workspace...**), select `~/Documents/GitHub/byandell-sysgen/FounderData`, and click **Add**.
+- **Saved Workspace File**: Open [FounderTools.code-workspace](../FounderTools.code-workspace) directly to load `FounderTools` (`.`), `FounderData` (`../FounderData`), `foundr` (`../foundr`), `foundrShiny` (`../foundrShiny`), and `foundrHarmony` (`../foundrHarmony`) together (excluded from Jekyll builds via `"*.code-workspace"` in [\_config.yml](../_config.yml)).
 
 ---
 
@@ -214,18 +217,21 @@ Target: **0 errors, 0 warnings** (and 0 unexpected notes).
 
 ## 5. Confirmed Design Decisions & Cross-Repo Sync
 
-3. **Naming Conventions (Confirmed)**:
+1. **Naming Conventions (Confirmed)**:
    - **Package & Repo**: `byandell-sysgen/FounderData` (aligned with `FounderTools` and `Founder*` study repos; other R packages remain `foundr`, `foundrShiny`, `foundrHarmony`).
    - **Environment Variables**: `FOUNDER_*` throughout (`FOUNDER_DATA_BACKEND`, `FOUNDER_S3_BUCKET`, `FOUNDER_S3_PREFIX`, etc.) alongside standard `AWS_*` credentials.
    - **R Functions & S3 Class**: Retain `foundr*` symbol convention (`foundrStore()`, `foundr_config()`, `foundr_build_fst_store()`, `foundr_store` class) for consistency with `foundr` and `foundrShiny`.
-4. **`FounderTools` Sync (Completed)**:
-   - Updated all references across `FounderTools` (`AGENTS.md`, `README.md`, `suite/`, `storage/`, `deploy/`, `roadmap/`, and `chats/`) to `FounderData` and `FOUNDER_*`.
+2. **`FounderTools` Sync (Completed)**:
+   - Updated all 20 matching files across `FounderTools` (`AGENTS.md`, `README.md`, `suite/`, `storage/`, `deploy/`, `roadmap/`, and `chats/`) from `foundrData` → `FounderData` and `FOUNDR_*` → `FOUNDER_*`.
+3. **Multi-Folder Workspace (`FounderTools.code-workspace`)**:
+   - Added [FounderTools.code-workspace](../FounderTools.code-workspace) linking `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony`, and added `"*.code-workspace"` to `exclude:` in [\_config.yml](../_config.yml).
 
 ---
 
 ## 6. Phase 2 Execution Log & Decisions
 
 - Created and cloned `byandell-sysgen/FounderData` locally at `~/Documents/GitHub/byandell-sysgen/FounderData`.
+- Added [FounderTools.code-workspace](../FounderTools.code-workspace) for multi-folder workspace coordination (`FounderTools`, `FounderData`, `foundr`, `foundrShiny`, `foundrHarmony`) and excluded `"*.code-workspace"` in [\_config.yml](../_config.yml).
 - Crafted `FounderData/AGENTS.md` using the `agents-craft` skill (CRAFT framework, excluded in `.Rbuildignore`).
 - Scaffolded `DESCRIPTION`, `LICENSE` (MIT), `README.md`, `.Rbuildignore`, `.gitignore`, and `R/FounderData-package.R`.
 - Implemented all 8 core R modules plus CLI wrapper with explicit `pkg::func()` namespacing and `roxygen2` markdown documentation:
@@ -243,4 +249,4 @@ Target: **0 errors, 0 warnings** (and 0 unexpected notes).
   - `devtools::test()`: **101 passed, 0 failed, 0 warnings, 0 skipped**.
   - `devtools::check()`: **0 errors, 0 warnings, 0 notes**.
   - `Rscript inst/scripts/prepare_foundr_fst.R --help`: verified clean CLI usage output.
-- Ready for manual `git add` / `git commit` / `git push` in `FounderData` (and `FounderTools`), then proceeding to Phase 3 (`foundrShiny` migration).
+- Ready for manual `git add` / `git commit` / `git push` in `FounderData` (and `FounderTools`), then opening [FounderTools.code-workspace](../FounderTools.code-workspace) and starting a new conversation for Phase 3 ([phase3.md](./phase3.md)).
