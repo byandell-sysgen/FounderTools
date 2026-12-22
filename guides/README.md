@@ -18,6 +18,7 @@ Detailed architecture design notes and phase-by-phase implementation guides for 
 
 ## Related Sections
 
+- [AWS S3 Bucket Guide (DocumentTools)](https://byandell.github.io/DocumentTools/github/connect/s3bucket/) — Generic guide to shared S3 bucket setup, IAM scoping, setting S3 Vars (Posit Connect, Docker, local), CLI syncing, caching, and troubleshooting.
 - [Founder Suite](../suite/README.md) — High-level architecture and package overview.
 - [S3 & FST Data Layer](../storage/README.md) — Bucket layout, environment variables, and data preparation.
 - [Migration Roadmap](../roadmap/README.md) — Summary checklist across Phases 1–5.

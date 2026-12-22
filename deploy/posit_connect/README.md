@@ -61,9 +61,9 @@ In the Posit Connect content dashboard → **Vars**, set the environment variabl
 Test both `local` and `s3` backends locally before pushing `manifest.json`:
 
 ```bash
-# Local FST staging test
+# Local FST staging test (use an absolute path since Shiny sets wd to appDir)
 FOUNDER_DATA_BACKEND=local \
-FOUNDER_DATA_ROOT=staging/<StudyPrefix> \
+FOUNDER_DATA_ROOT="$PWD/staging/<StudyPrefix>" \
 Rscript -e 'shiny::runApp("deploy/<AppName>", port = 3838)'
 ```
 
@@ -71,6 +71,7 @@ Check startup logs for `foundr_config`, `prewarm_on_boot`, and (in `s3` mode) `s
 
 ## Related Pages
 
+- [AWS S3 Bucket Guide (DocumentTools)](https://byandell.github.io/DocumentTools/github/connect/s3bucket/)
 - [S3 Bucket Layout & Config](../../storage/s3_layout.md)
 - [Docker Deployment](../docker/README.md)
 - [Migration Roadmap](../../roadmap/README.md)

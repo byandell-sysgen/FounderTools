@@ -14,7 +14,7 @@ Executing the pilot on `FounderCalciumStudy` proves out four critical links in t
 3. **Zero-data deployment bundle**: replacing bundled `.rds` files in `deploy/` with a parameterized `app.R` from [Posit Connect Deployment](../deploy/posit_connect/README.md), `renv.lock`, and `manifest.json`.
 4. **Empirical parity & performance**: benchmarking startup time, peak RAM, and cold- vs. warm-cache latency against the legacy RDS deployment.
 
-*(See [design.md](./design.md), [S3 Bucket Layout & Config](../storage/s3_layout.md), [Data Preparation & Sync](../storage/data_prep.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide context.)*
+*(See [design.md](./design.md), [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/), [S3 Bucket Layout & Config](../storage/s3_layout.md), [Data Preparation & Sync](../storage/data_prep.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide context.)*
 
 ---
 
@@ -113,6 +113,8 @@ Following the generic study-repo workflow in [Design Plan Section 4](./design.md
 ---
 
 ## 4. Sync to the Shared S3 Bucket & Verify Connectivity
+
+*(For generic AWS CLI / `rclone` setup, IAM scoping, S3 Vars, and troubleshooting, see the [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/).)*
 
 1. **Preview & Execute Sync**:
    Always preview with `--dryrun` / `--dry-run` before executing `--delete`:

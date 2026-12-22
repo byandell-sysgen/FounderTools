@@ -97,6 +97,7 @@ After syncing updated data, apps running with `FOUNDER_ETAG_CHECK_MODE=on_stale`
 
 ## Related Pages
 
+- [AWS S3 Bucket Guide (DocumentTools)](https://byandell.github.io/DocumentTools/github/connect/s3bucket/)
 - [S3 Bucket Layout & Config](s3_layout.md)
 - [Posit Connect Deployment](../deploy/posit_connect/README.md)
 - [Docker Deployment](../deploy/docker/README.md)

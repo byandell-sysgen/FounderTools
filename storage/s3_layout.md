@@ -103,6 +103,7 @@ Never commit live credentials, `.env` files, or bucket secrets to Git.
 
 ## Related Pages
 
+- [AWS S3 Bucket Guide (DocumentTools)](https://byandell.github.io/DocumentTools/github/connect/s3bucket/)
 - [Data Preparation & Sync](data_prep.md)
 - [Posit Connect Deployment](../deploy/posit_connect/README.md)
 - [Docker Deployment](../deploy/docker/README.md)
