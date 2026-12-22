@@ -14,6 +14,7 @@ Detailed architecture design notes and phase-by-phase implementation guides for 
 - [Phase 1: FounderTools Metarepo](phase1.md) — Scaffolding `byandell-sysgen/FounderTools`, Just-the-Docs layout, and GitHub Pages setup.
 - [Phase 2: FounderData Package](phase2.md) — Building `byandell-sysgen/FounderData` with S3/local I/O, LRU cache, FST row slicing, and store builder.
 - [Phase 3: foundrShiny Migration](phase3.md) — Refactoring `byandell-sysgen/foundrShiny` to consume `FounderData` with full legacy RDS compatibility.
+- [Phase 4: FounderCalciumStudy Pilot](phase4.md) — Piloting FST store creation, shared S3 sync, and zero-data deployment on `AttieLab-Systems-Genetics/FounderCalciumStudy`.
 
 ## Related Sections
 

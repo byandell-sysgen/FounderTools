@@ -44,7 +44,7 @@ flowchart LR
 
 - Run `FounderData::foundr_build_fst_store()` on harmonized RDS outputs and sync to `s3://<SHARED_BUCKET>/FounderCalciumStudy/`.
 - Parameterize `FounderCalciumStudy/deploy/*/app.R` from [Posit Connect Deployment](../deploy/posit_connect/README.md) and test locally with both `FOUNDER_DATA_BACKEND=local` and `FOUNDER_DATA_BACKEND=s3`.
-- **Verify**: S3 connectivity (`s3_list()`, `s3_head()`, `local_path("manifest.csv")`), ETag refresh (`FOUNDER_ETAG_CHECK_MODE=always`), startup/RAM/latency benchmarks vs. legacy RDS, and Posit Connect / Docker deployment smoke test.
+- **Verify**: S3 connectivity (`s3_list()`, `s3_head()`, `local_path("manifest.csv")`), ETag refresh (`FOUNDER_ETAG_CHECK_MODE=always`), startup/RAM/latency benchmarks vs. legacy RDS, and Posit Connect / Docker deployment smoke test. See [Phase 4 Guide](../guides/phase4.md) for the detailed plan.
 
 ## Phase 5: Scale-Up Study Migration (`AttieLab-Systems-Genetics/FounderDietStudy`)
 
