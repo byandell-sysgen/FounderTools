@@ -112,4 +112,37 @@ Update `foundrShiny` developer documentation to reflect the split across `Founde
 
 ## 7. Phase 3 Execution Log & Decisions
 
-*(To be updated in the new multi-folder workspace session as `foundrShiny` modules, vignettes, and parity tests are migrated and verified.)*
+### Prompt
+
+> Phase 3: Proceed with guides/phase3.md. Modify foundrShiny and FounderTools (read-only on FounderData and foundr). Document this prompt and results in guides/phase3.md and roadmap/.
+
+### Completed Changes (`byandell-sysgen/foundrShiny`)
+
+- **Package Metadata & Rules**:
+  - Updated `DESCRIPTION`: added `FounderData` to `Imports`, `byandell-sysgen/FounderData` and `byandell-sysgen/foundr` to `Remotes`, and `testthat (>= 3.0.0)` + `withr` to `Suggests` (`Config/testthat/edition: 3`). Kept `foundrShiny` free of direct `fst`, `data.table`, `paws.storage`, and `filelock` dependencies.
+  - Updated `AGENTS.md` to document the `FounderData` storage boundary, dual-mode `foundr_store` / legacy compatibility, and `tests/testthat/`.
+- **Setup & App Entrypoints**:
+  - Updated `R/foundrSetup.R` and `inst/shinyApp/TraitData.R`: added `use_store = TRUE` default mode invoking `FounderData::foundr_config()`, `FounderData::prewarm_on_boot()`, and `FounderData::foundrStore(data_subset = data_subset)`, while preserving full legacy RDS loading when `use_store = FALSE`.
+  - Updated `R/foundrApp.R` and `R/panelApp.R`: added optional `store = NULL` argument (and automatic `FounderData::is_foundr_store(traitData)` propagation) so callers can pass a single `foundr_store` or legacy objects without changing existing module signatures.
+- **Module-by-Module Migration (`FounderData::get_*()`)**:
+  - `R/panelApp.R`: replaced eager `timetraitsall(traitSignal)` with `FounderData::get_timetraits(traitSignal)`.
+  - `R/mainParApp.R` & `R/foundr_helpers.R`: switched dataset discovery to `FounderData::get_dataset_names()` and `order_choices()` to `FounderData::get_order_terms()`.
+  - `R/traitOrderApp.R` & `R/statsApp.R`: migrated stats filtering to `FounderData::get_trait_stats()`.
+  - `R/traitTableApp.R`: migrated `keyData` and `trait_table` to slice only selected `trait_names()` via `FounderData::get_trait_data()` and `FounderData::get_trait_signal()`.
+  - `R/corTableApp.R` & `R/foundr_helpers.R`: switched UI dataset choices to `FounderData::get_dataset_names()` and updated `cor_table()` to fetch only the key trait slice + selected `reldataset` `Signal.fst` tables before calling `foundr::bestcor()`.
+  - `R/contrastApp.R`, `R/contrastTableApp.R`, `R/contrastGroupApp.R`, `R/contrastTimeApp.R`: migrated time-trait checks to `FounderData::get_timetraits()`, per-dataset contrasts to `FounderData::get_trait_signal()` / `FounderData::get_trait_stats()`, and WGCNA module access to lazy `FounderData::get_trait_module()`.
+  - `R/timeTableApp.R` & `R/timeTraitsApp.R`: migrated time-trait discovery to `FounderData::get_timetraits()`, updated `time_trait_subset()` to call `FounderData::get_trait_stats()`, and added `resolve_time_datatraits()` in `R/foundr_helpers.R` to map untimed time-trait selections to exact `(dataset, trait)` slices for `foundr::traitTimes()`.
+  - `R/aboutApp.R`: resolved `helppath` and fallback `help.md` via `FounderData::local_path(..., must_exist = FALSE)` while preserving literal local paths when present.
+- **Shiny Responsiveness**:
+  - Added session-scoped `shiny::bindCache(..., cache = "session")` to `trait_table` (`R/traitTableApp.R`), `cors_table` (`R/corTableApp.R`), and `contrast_table` (`R/contrastTableApp.R`) to avoid cross-session stale cache hits while caching repeated evaluations within a session.
+  - Added 300 ms `shiny::debounce()` to `volsd` and `volvert` in `R/plotParApp.R` and `height` in `R/panelParApp.R`, wrapped in `shiny::reactiveValues()` to preserve existing `plot_par$*` / `panel_par$*` accessor syntax.
+- **Documentation & Pre-Existing Rd Hygiene**:
+  - Updated `vignettes/devel_guide/data_flow.Rmd`, `vignettes/devel_guide/data_prep.Rmd`, and `vignettes/devel_guide/deploy.Rmd` to document `foundr_store` vs. legacy data flow, `FounderData::foundr_build_fst_store()`, and `FounderTools` deployment templates.
+  - Added `R/data.R` documenting `foundrEdge` and `foundrNode`, and fixed pre-existing `@param` mismatches in 8 module files so `R CMD check` passes cleanly.
+- **Verification**:
+  - Installed `FounderData 0.1.0` locally (read-only on `FounderData` and `foundr`).
+  - Added dual-mode parity & smoke test suite `tests/testthat/test-founderdata-parity.R` + `tests/testthat.R` comparing legacy in-memory objects vs. `FounderData::foundrStore()` across `mainParServer`, `traitOrderServer`, `statsServer`, `traitTableServer`, `corTableServer`, `contrastTableServer`, `contrastGroupServer`, `timeTraitsServer`, `timeTableServer` (`resolve_time_datatraits` + `foundr::traitTimes`), `panelServer`, `foundrServer`, `aboutServer`, and standalone `*App()` constructors.
+  - `devtools::document()`: updated `man/*.Rd` cleanly.
+  - `devtools::test()`: **27 passed, 0 failed, 0 skipped**.
+  - `devtools::check(vignettes = FALSE)`: **0 errors, 0 warnings** (3 pre-existing notes: top-level `AGENTS.md`/`DEVELOPER.md`/`LICENSE`, pre-existing unused `Imports`, and `foundrSetup()` globalenv assignments).
+- Ready for manual `git add` / `git commit` / `git push` in `foundrShiny` and `FounderTools`, then proceeding to Phase 4 (`FounderCalciumStudy` pilot).

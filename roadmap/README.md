@@ -32,13 +32,13 @@ flowchart LR
 - Add `tests/testthat/test-data-layer.R` covering config parsing, local backend resolution, disk cache + `filelock` + LRU eviction, `create_fst_rows_index()` / `read_fst_traits()` parity against `dplyr::filter()`, and dual `foundr_store` vs. legacy in-memory accessor parity.
 - **Verify**: `devtools::document()`, `devtools::test()`, `devtools::check()` (0 errors, 0 warnings).
 
-## Phase 3: Migrate `byandell-sysgen/foundrShiny` to Consume `FounderData`
+## Phase 3: Migrate `byandell-sysgen/foundrShiny` to Consume `FounderData` *(Completed)*
 
-- Add `FounderData` to `foundrShiny` `DESCRIPTION` (`Imports` and `Remotes: byandell-sysgen/FounderData`).
-- Migrate `foundrSetup.R`, `foundrApp.R`, `panelApp.R`, `mainParApp.R`, `traitOrderApp.R`, `statsApp.R`, `traitTableApp.R`, `corTableApp.R`, `contrastApp.R`, `contrastTableApp.R`, `contrastGroupApp.R`, `timeTableApp.R`, `timeTraitsApp.R`, `aboutApp.R`, and `foundr_helpers.R` to call `FounderData::get_*()` while preserving legacy in-memory RDS compatibility.
-- Add `shiny::bindCache()` on hot reactives (`cors_table`, `contrast_table`, `trait_table`) and `shiny::debounce()` on slider inputs.
-- Update `foundrShiny` developer vignettes to reference `FounderData` and `FounderTools`.
-- **Verify**: `shiny::testServer()` parity tests (legacy RDS vs. `FounderData::foundrStore()`), standalone `*App()` smoke tests, and `devtools::check()`.
+- Added `FounderData` to `foundrShiny` `DESCRIPTION` (`Imports` and `Remotes: byandell-sysgen/FounderData`), plus `testthat` / `withr` in `Suggests`.
+- Migrated `foundrSetup.R`, `inst/shinyApp/TraitData.R`, `foundrApp.R`, `panelApp.R`, `mainParApp.R`, `traitOrderApp.R`, `statsApp.R`, `traitTableApp.R`, `corTableApp.R`, `contrastApp.R`, `contrastTableApp.R`, `contrastGroupApp.R`, `contrastTimeApp.R`, `timeTableApp.R`, `timeTraitsApp.R`, `aboutApp.R`, and `foundr_helpers.R` to call `FounderData::get_*()` while preserving 100% legacy in-memory RDS compatibility.
+- Added session-scoped `shiny::bindCache(..., cache = "session")` on hot reactives (`trait_table`, `cors_table`, `contrast_table`) and 300 ms `shiny::debounce()` on slider inputs (`volsd`, `volvert`, `height`).
+- Updated `foundrShiny` developer vignettes (`data_flow.Rmd`, `data_prep.Rmd`, `deploy.Rmd`) and `AGENTS.md` to reference `FounderData` and `FounderTools`.
+- **Verified**: `tests/testthat/test-founderdata-parity.R` (**27 passed, 0 failed**), standalone `*App()` smoke tests, `devtools::document()`, and `devtools::check(vignettes = FALSE)` (**0 errors, 0 warnings**). See [Phase 3 Guide](../guides/phase3.md) for the full execution log.
 
 ## Phase 4: Pilot Study Migration (`AttieLab-Systems-Genetics/FounderCalciumStudy`)
 
