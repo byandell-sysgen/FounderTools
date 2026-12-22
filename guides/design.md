@@ -1,3 +1,9 @@
+---
+title: "Design Plan"
+parent: "Guides"
+nav_order: 1
+---
+
 # Streamline Founder Suite Data Flow
 
 **Initial Prompt:**

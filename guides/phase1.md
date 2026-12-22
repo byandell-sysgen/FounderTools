@@ -1,3 +1,9 @@
+---
+title: "Phase 1: FounderTools Metarepo"
+parent: "Guides"
+nav_order: 2
+---
+
 # Phase 1: Scaffold `byandell-sysgen/FounderTools` Metarepo
 
 `byandell-sysgen/FounderTools` serves two roles:
@@ -58,7 +64,7 @@ After moving the planning chats (`phase1.md`, `streamline.md`) from `../foundrSh
 
 - Created [AGENTS.md](../AGENTS.md) (28 lines) using the `agents-craft` skill (CRAFT framework: `Context`, `Role`, `Action & Verification`, `Format & Conventions`, `Tone & Collaboration`).
 - Added `nav_exclude: true` YAML frontmatter for Just-the-Docs and avoided duplicating universal rules from `~/.agents/AGENTS.md`.
-- Documented suite boundaries (`FounderData`, `foundrShiny`, `foundrHarmony`, study repos), study-agnostic `deploy/` template rules (`FOUNDER_*` / `AWS_*` env vars, `<StudyPrefix>/` placeholders), and Jekyll exclusions (`AGENTS.md`, `chats/`, and template files).
+- Documented suite boundaries (`FounderData`, `foundrShiny`, `foundrHarmony`, study repos), study-agnostic `deploy/` template rules (`FOUNDER_*` / `AWS_*` env vars, `<StudyPrefix>/` placeholders), and Jekyll exclusions (`AGENTS.md`, `guides/`, and template files).
 - Verified 28 lines and a single `# H1` heading (`# AGENTS.md — FounderTools`).
 
 ---
@@ -72,9 +78,9 @@ FounderTools/
 ├── _config.yml                  # Just-the-Docs config (url, baseurl, mermaid, nav_external_links)
 ├── README.md                    # Home (nav_order: 0, permalink: /): suite overview & repo map
 ├── AGENTS.md                    # Suite-wide metarepo rules (excluded from Jekyll pages)
-├── chats/                       # Planning & session logs (streamline.md, phase1.md..; excluded from Jekyll)
-│   ├── phase1.md
-│   └── streamline.md
+├── guides/                      # Planning & phase guides (design.md, phase1.md..; excluded from Jekyll)
+│   ├── design.md
+│   └── phase1.md
 ├── suite/
 │   ├── README.md                # Section landing (nav_order: 1): Founder Suite Packages & Studies
 │   ├── architecture.md          # Dependency graph, responsibility matrix, FST/S3 data flow
@@ -98,10 +104,10 @@ FounderTools/
     └── README.md                # Section landing (nav_order: 4): 5-Phase Migration Roadmap
 ```
 
-**Why `chats/` lives at repo root (`FounderTools/chats/`)**:
+**Why `guides/` lives at repo root (`FounderTools/guides/`)**:
 
-- Keeps internal planning notes and per-phase logs (`streamline.md`, `phase1.md`, future `phase2.md`–`phase5.md`) cleanly separated from public Just-the-Docs sections (`suite/`, `storage/`, `deploy/`, `roadmap/`).
-- Sits alongside `AGENTS.md` as a top-level metarepo artifact and is excluded from GitHub Pages builds with a single `- "chats/"` entry in `_config.yml`.
+- Keeps internal planning notes and per-phase guides (`design.md`, `phase1.md`, future `phase2.md`–`phase5.md`) cleanly separated from public Just-the-Docs sections (`suite/`, `storage/`, `deploy/`, `roadmap/`).
+- Sits alongside `AGENTS.md` as a top-level metarepo artifact and is excluded from GitHub Pages builds with a single `- "guides/"` entry in `_config.yml`.
 
 ### `_config.yml` Baseline (Matching `DocumentTools`)
 
@@ -134,7 +140,7 @@ mermaid:
 
 exclude:
   - "AGENTS.md"
-  - "chats/"
+  - "guides/"
   - "**/Dockerfile"
   - "**/*.sh"
   - "**/*.R"
@@ -155,7 +161,7 @@ defaults:
 1. **Audit**: Run the `check-links` skill across all Markdown pages, verify single `# H1` headings and valid 3-level Jekyll frontmatter (`refactor-docs` conventions), and confirm all deployment templates are strictly study-agnostic.
 2. **Commit & Push** *(manual)*: Stage, commit, and push `FounderTools` to `byandell-sysgen/FounderTools`.
 3. **Enable GitHub Pages**: In `byandell-sysgen/FounderTools` → **Settings → Pages**, deploy from branch `main` (root `/`) so Just-the-Docs builds live at `https://byandell-sysgen.github.io/FounderTools/`.
-4. **Optional Cross-Link**: Update [DocumentTools/github/design.md](file:///Users/brianyandell/Documents/GitHub/DocumentTools/github/design.md#L359) to promote `FounderTools` from *(planned)* to *(active)* with its live URL.
+4. **Optional Cross-Link**: Update [Design a GitHub Repo](https://byandell.github.io/DocumentTools/github/design/) (`DocumentTools/github/design.md`) to promote `FounderTools` from *(planned)* to *(active)* with its live URL.
 
 ---
 
@@ -164,7 +170,7 @@ defaults:
 ### Decisions Confirmed During Scaffolding
 
 - **Workspace direction**: `FounderTools` is the primary workspace for all future Founder suite development; sibling repos are added to a multi-folder workspace alongside `FounderTools` as needed.
-- **`chats/` placement**: Kept at repo root (`FounderTools/chats/`) and excluded from Jekyll builds via `_config.yml`.
+- **`guides/` placement**: Kept at repo root (`FounderTools/guides/`) and excluded from Jekyll builds via `_config.yml`.
 - **GitHub organization split**:
   - `byandell-sysgen`: `FounderTools` and the core R packages (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`).
   - `AttieLab-Systems-Genetics`: `Founder*` study repositories (`FounderCalciumStudy`, `FounderDietStudy`).

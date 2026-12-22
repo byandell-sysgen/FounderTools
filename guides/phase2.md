@@ -1,3 +1,9 @@
+---
+title: "Phase 2: FounderData Package"
+parent: "Guides"
+nav_order: 3
+---
+
 # Phase 2: Build `byandell-sysgen/FounderData` R Package
 
 `byandell-sysgen/FounderData` (renamed from `foundrData` to align with `FounderTools` and the `Founder*` study repositories) is a standalone, backend-agnostic R package that isolates the Founder suite's lazy data abstraction layer, multi-process S3/LRU disk cache, FST row-index sidecar reader, and FST store builder.
@@ -8,7 +14,7 @@ Keeping storage I/O and preprocessing in `FounderData` ensures:
 2. **Writer and reader stay version-locked**: `foundr_build_fst_store()` and `foundrStore()` / `get_trait_*()` evolve together in one package.
 3. **Non-Shiny consumers stay lightweight**: `foundrHarmony`, study harmonization pipelines, and Quarto/R analyses can build or query FST/S3 stores without pulling in `shiny`, `plotly`, `DT`, or `bslib`.
 
-*(See [streamline.md](./streamline.md), [S3 Bucket Layout & Config](../storage/s3_layout.md), [Data Preparation & Sync](../storage/data_prep.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide architecture and schema specs.)*
+*(See [design.md](./design.md), [S3 Bucket Layout & Config](../storage/s3_layout.md), [Data Preparation & Sync](../storage/data_prep.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide architecture and schema specs.)*
 
 ---
 
@@ -222,7 +228,7 @@ Target: **0 errors, 0 warnings** (and 0 unexpected notes).
    - **Environment Variables**: `FOUNDER_*` throughout (`FOUNDER_DATA_BACKEND`, `FOUNDER_S3_BUCKET`, `FOUNDER_S3_PREFIX`, etc.) alongside standard `AWS_*` credentials.
    - **R Functions & S3 Class**: Retain `foundr*` symbol convention (`foundrStore()`, `foundr_config()`, `foundr_build_fst_store()`, `foundr_store` class) for consistency with `foundr` and `foundrShiny`.
 2. **`FounderTools` Sync (Completed)**:
-   - Updated all 20 matching files across `FounderTools` (`AGENTS.md`, `README.md`, `suite/`, `storage/`, `deploy/`, `roadmap/`, and `chats/`) from `foundrData` → `FounderData` and `FOUNDR_*` → `FOUNDER_*`.
+   - Updated all 20 matching files across `FounderTools` (`AGENTS.md`, `README.md`, `suite/`, `storage/`, `deploy/`, `roadmap/`, and `guides/`) from `foundrData` → `FounderData` and `FOUNDR_*` → `FOUNDER_*`.
 3. **Multi-Folder Workspace (`FounderTools.code-workspace`)**:
    - Added [FounderTools.code-workspace](../FounderTools.code-workspace) linking `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony`, and added `"*.code-workspace"` to `exclude:` in [\_config.yml](../_config.yml).
 

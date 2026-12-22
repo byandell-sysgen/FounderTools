@@ -30,6 +30,7 @@ The suite separates reusable R packages (`byandell-sysgen/foundr*`), study-speci
 - [S3 & FST Data Layer](storage/README.md) — Shared S3 bucket layout, `FOUNDER_*` environment variables, IAM policy template, and FST data preparation workflow.
 - [Deployment Templates](deploy/README.md) — Study-agnostic templates for [Posit Connect](deploy/posit_connect/README.md) and [Docker](deploy/docker/README.md).
 - [Migration Roadmap](roadmap/README.md) — Phased implementation plan and verification checklist from `FounderTools` scaffolding through study scale-up.
+- [Guides](guides/README.md) — Architecture design plan and phase-by-phase implementation guides.
 
 ## Related References
 

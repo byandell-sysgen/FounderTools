@@ -58,3 +58,4 @@ flowchart LR
 - [S3 Bucket Layout & Config](../storage/s3_layout.md)
 - [Data Preparation & Sync](../storage/data_prep.md)
 - [Deployment Templates](../deploy/README.md)
+- [Guides](../guides/README.md)
