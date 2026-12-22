@@ -264,7 +264,7 @@ Isolating `FounderData` makes the dependency graph clean and eliminates the Posi
 ## 7. `FounderTools` Metarepo & Generic Deployment Templates
 
 ### Proposed `FounderTools` Layout (Lightweight Synthetic Monorepo)
-Following [Design a GitHub Repo](https://byandell.github.io/DocumentTools/github/design/#lightweight-local-metarepo-prompts--agents):
+Following [Design a GitHub Repo](https://byandell.github.io/DocumentTools/github/design/metarepo/#lightweight-local-metarepo-prompts--agents):
 
 ```text
 FounderTools/
