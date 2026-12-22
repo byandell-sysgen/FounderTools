@@ -19,6 +19,9 @@
     {
       "name": "foundrHarmony",
       "path": "../foundrHarmony"
+    },
+    {
+      "path": "../../attie/FounderCalciumStudy"
     }
   ],
   "settings": {}

@@ -182,25 +182,25 @@ Following the generic study-repo workflow in [Design Plan Section 4](./design.md
 ## 6. End-to-End Verification, Benchmarks & Deployment
 
 ### Functional Parity Checklist (`local` and `s3` Backends)
-Launch `shiny::runApp("deploy/<AppName>", port = 3838)` first with `FOUNDER_DATA_BACKEND=local` (`FOUNDER_DATA_ROOT=staging/FounderCalciumStudy`), then with `FOUNDER_DATA_BACKEND=s3` (`FOUNDER_S3_PREFIX=FounderCalciumStudy/`, cold cache):
+Launch `shiny::runApp("deployCalcium", port = 3838)` first with `FOUNDER_DATA_BACKEND=local` (`FOUNDER_DATA_ROOT="$PWD/staging/FounderCalciumStudy"` — use an absolute path because Shiny sets `getwd()` to `appDir`), then with `FOUNDER_DATA_BACKEND=s3` (`FOUNDER_S3_PREFIX=FounderCalciumStudy/`, cold cache):
 
-- [ ] App boots cleanly; startup logs show `foundr_config`, `prewarm_on_boot`, and (in `s3` mode) `s3_get` entries with **no secrets printed**.
-- [ ] Dataset dropdown lists all expected `FounderCalciumStudy` datasets (`calcium`, `protein`, `basal`) with correct display labels.
-- [ ] **Traits** tab renders trait plots and tables matching the legacy RDS app.
-- [ ] **Correlations** tab computes top correlations across datasets and caches repeated queries.
-- [ ] **Contrasts** tab renders stats/contrasts cleanly and handles absent WGCNA modules (`has_module = FALSE`) without errors.
-- [ ] **Times** tab is shown or hidden consistently with `timetraits_index.rds`.
-- [ ] **Stats** and **About** (`help.md`) tabs render identically to the legacy app.
+- [x] (`local`) / [ ] (`s3`) App boots cleanly (`shiny::shinyAppFile("deployCalcium/app.R")`); startup logs show `[FounderData]` config entries with **no secrets printed**.
+- [x] (`local`) / [ ] (`s3`) Dataset dropdown lists all expected `FounderCalciumStudy` datasets (`calcium`, `protein`, `basal`) with correct display labels (`datasets.rds`).
+- [x] (`local`) / [ ] (`s3`) **Traits** tab (`traitSolos`) matches legacy RDS row-for-row across `calcium`, `protein`, and `basal`.
+- [x] (`local`) / [ ] (`s3`) **Correlations** tab (`cor_table`) computes top correlations across datasets identically (`14,256` rows for `calcium: freq_8_1` vs `protein`).
+- [x] (`local`) / [ ] (`s3`) **Contrasts** tab renders stats/contrasts cleanly and handles absent WGCNA modules (`has_module = FALSE`) without errors.
+- [x] (`local`) / [ ] (`s3`) **Times** tab is hidden consistently (`timetraits_index.rds` is `NULL`).
+- [x] (`local`) / [ ] (`s3`) **Stats** and **About** (`help.md`) tabs resolve and match legacy RDS.
 
 ### Performance Benchmark Table (Fill In During Execution)
 
 | Metric | Legacy RDS | `FounderData` (`local`) | `FounderData` (`s3`, cold cache) | `FounderData` (`s3`, warm cache) |
 | --- | --- | --- | --- | --- |
-| Deployment bundle size (MB) | *TBD* | *TBD* | *TBD* | *TBD* |
-| App startup / boot time (s) | *TBD* | *TBD* | *TBD* | *TBD* |
-| Peak process RAM / RSS (MB) | *TBD* | *TBD* | *TBD* | *TBD* |
-| First trait selection latency (ms) | *TBD* | *TBD* | *TBD* | *TBD* |
-| Cached trait / tab latency (ms) | *TBD* | *TBD* | *TBD* | *TBD* |
+| Deployment bundle size (MB) | `3.51` (3 `.rds` + `app.R` + `help.md`) | `0.003` (`app.R` + `help.md`; `0.34` w/ `manifest.json`) | `0.003` (`0.34` w/ `manifest.json`) | `0.003` (`0.34` w/ `manifest.json`) |
+| App startup / boot time (s) | `1.114` | `0.739` (-34%) | *Pending S3 sync* | *Pending S3 sync* |
+| Peak process RAM / RSS (MB) | `253.8` | `227.8` (-26 MB) | *Pending S3 sync* | *Pending S3 sync* |
+| First trait selection latency (ms) | `64.0` | `51.0` | *Pending S3 sync* | *Pending S3 sync* |
+| Cached trait / tab latency (ms) | `32.0` | `4.0` (8x faster) | *Pending S3 sync* | *Pending S3 sync* |
 
 ### Posit Connect / Docker Smoke Test
 1. Configure Posit Connect **Vars** (see [Posit Connect Deployment](../deploy/posit_connect/README.md#2-configure-posit-connect-vars)) with `FOUNDER_DATA_BACKEND=s3`, `FOUNDER_S3_PREFIX=FounderCalciumStudy/`, `FOUNDER_CACHE_DIR=/tmp/foundr_cache`, `FOUNDER_ETAG_CHECK_MODE=on_stale`, and encrypted read-only `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
@@ -211,4 +211,23 @@ Launch `shiny::runApp("deploy/<AppName>", port = 3838)` first with `FOUNDER_DATA
 
 ## 7. Phase 4 Execution Log & Decisions
 
-*(To be populated during Phase 4 execution in `FounderCalciumStudy`.)*
+### Completed (Local Store & `deployCalcium/` Migration — 2026-12-22)
+- **Audit**: Inspected `FounderCalciumStudy` (`deployCalcium/`). Verified `traitObject.rds` is `identical()` to the legacy bundled `deployCalcium/traitData.rds` (252,076 rows), `traitSignal.rds` (70,782 rows), and `traitStats.rds` (33,446 rows); datasets are `calcium` (14 traits), `protein` (4,752 traits), and `basal` (4 traits); `traitModule` is absent (`NULL`); `timetraits` is `NULL`; legacy bundle data footprint was `3.51 MB`.
+- **Reproducible FST Store Build**:
+  - Updated `FounderCalciumStudy/.gitignore` to exclude `staging/` and `.env`.
+  - Added `FounderCalciumStudy/scripts/build_fst_store.R` calling `FounderData::foundr_build_fst_store(..., compress = 50)`.
+  - Generated `staging/FounderCalciumStudy/` (`9.2 MB` on disk) with `manifest.csv`, `datasets.rds`, `terms_index.rds`, `timetraits_index.rds`, `help.md`, and per-dataset `Data.fst` / `Data_rows.fst` / `Signal.fst` / `Signal_rows.fst` / `Stats.fst` (`has_module = FALSE` for all 3 datasets).
+- **`deployCalcium/` Migration & Manifest**:
+  - Updated `FounderCalciumStudy/deployCalcium/app.R` to call `FounderData::prewarm_on_boot()`, `FounderData::foundrStore()`, and `foundrShiny::foundrServer("foundr", customSettings = customSettings, store = store)` with `condition = "condition"` and `group = NULL`.
+  - Removed bundled `deployCalcium/traitData.rds`, `traitSignal.rds`, and `traitStats.rds` (and stale `renv.lock`).
+  - Installed `byandell-sysgen/FounderData` and `byandell-sysgen/foundrShiny` from GitHub so `rsconnect::writeManifest(appDir = "deployCalcium", appPrimaryDoc = "app.R")` captured all 120 dependencies (`FounderData`, `foundrShiny`, `foundr` from `github`; `fst`, `data.table`, `paws.storage`, `filelock` from `CRAN`) with **zero** `.rds`, `.fst`, or `.env` files in `deployCalcium/manifest.json`.
+- **Parity & Local Benchmarks**: Verified `deployCalcium/app.R` boot, `foundrServer` initialization via `shiny::testServer()`, and exact row-count parity for `traitSolos`, `cor_table`, `get_trait_stats`, `get_trait_module` (`NULL`), `get_timetraits` (`NULL`), and `help.md`. Local FST store reduced boot time by 34% (`1.114s` → `0.739s`), peak RSS by 26 MB (`253.8 MB` → `227.8 MB`), and cached trait queries by 8x (`32.0 ms` → `4.0 ms`).
+
+### Friction Points / Lessons Learned for Phase 5
+1. **Absolute `FOUNDER_DATA_ROOT` for Local Shiny Runs**: `shiny::runApp("deployCalcium")` and `shiny::shinyAppFile("deployCalcium/app.R")` temporarily `setwd()` into `deployCalcium/`. Passing a relative `FOUNDER_DATA_ROOT=staging/FounderCalciumStudy` fails to locate `manifest.csv`; always pass an absolute path (`FOUNDER_DATA_ROOT="$PWD/staging/FounderCalciumStudy"`) when testing `backend=local`.
+2. **GitHub Metadata Before `rsconnect::writeManifest()`**: Local `R CMD INSTALL` omits `RemoteType: github` from installed `DESCRIPTION` files. Always install `byandell-sysgen/FounderData`, `byandell-sysgen/foundrShiny`, and `byandell-sysgen/foundr` from GitHub (or via `renv::install()`) prior to running `rsconnect::writeManifest()`.
+
+### Remaining Manual Steps (Requires S3 CLI & Credentials)
+- Install/configure `aws` CLI or `rclone` with write credentials and sync `staging/FounderCalciumStudy/` to `s3://<SHARED_BUCKET>/FounderCalciumStudy/` (preview with `--dryrun` / `--dry-run` first).
+- Run Section 4.2–4.3 S3 connectivity and `FOUNDER_ETAG_CHECK_MODE=always` checks using read-only credentials, and fill in the `s3` cold/warm benchmark columns above.
+- Configure Posit Connect **Vars** and publish `deployCalcium/` via git-backed publishing (`manifest.json`).
