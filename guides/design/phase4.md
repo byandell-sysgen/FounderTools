@@ -121,18 +121,19 @@ Following the generic study-repo workflow in [Design Plan Section 4](./design.md
 *(For generic AWS CLI / `rclone` setup, IAM scoping, S3 Vars, and troubleshooting, see the [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/).)*
 
 1. **Preview & Execute Sync**:
-   Always preview with `--dryrun` / `--dry-run` before executing `--delete`:
-   ```bash
-   # AWS CLI (omit --endpoint-url for standard AWS S3)
-   aws s3 sync staging/FounderCalciumStudy/ s3://<SHARED_BUCKET>/FounderCalciumStudy/ \
-     --endpoint-url https://<S3_ENDPOINT> \
-     --delete --dryrun
+   - **Globus File Manager *(institutional S3 collections)***: Follow [Option 3: Globus File Manager](https://byandell.github.io/DocumentTools/github/connect/s3bucket/#option-3-globus-file-manager-institutional-s3-collections) — transfer `staging/FounderCalciumStudy/` (selecting the `FounderCalciumStudy` folder from `staging/`) to the S3 bucket root (`/`), and verify `manifest.csv` and `datasets/` sit directly under `FounderCalciumStudy/`. *(Note: Globus uses institutional login; R/Posit Connect still require read-only `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` in Section 4.2 below.)*
+   - **AWS CLI or `rclone`**: Always preview with `--dryrun` / `--dry-run` before executing `--delete`:
+     ```bash
+     # AWS CLI (omit --endpoint-url for standard AWS S3)
+     aws s3 sync staging/FounderCalciumStudy/ s3://<SHARED_BUCKET>/FounderCalciumStudy/ \
+       --endpoint-url https://<S3_ENDPOINT> \
+       --delete --dryrun
 
-   aws s3 sync staging/FounderCalciumStudy/ s3://<SHARED_BUCKET>/FounderCalciumStudy/ \
-     --endpoint-url https://<S3_ENDPOINT> \
-     --delete
-   ```
-   *(Or use `rclone sync staging/FounderCalciumStudy/ <remote>:<SHARED_BUCKET>/FounderCalciumStudy/ --dry-run` followed by `--progress`.)*
+     aws s3 sync staging/FounderCalciumStudy/ s3://<SHARED_BUCKET>/FounderCalciumStudy/ \
+       --endpoint-url https://<S3_ENDPOINT> \
+       --delete
+     ```
+     *(Or use `rclone sync staging/FounderCalciumStudy/ <remote>:<SHARED_BUCKET>/FounderCalciumStudy/ --dry-run` followed by `--progress`.)*
 
 2. **Verify S3 Access from R (`foundr` + `dataStore`)**:
    Using the **read-only** credentials in a local shell or gitignored `.env`, verify listing, HEAD metadata, and cached download into a fresh temporary cache directory:
@@ -236,8 +237,8 @@ Launch `shiny::runApp("deployCalcium", port = 3838)` first with `FOUNDER_DATA_BA
 1. **Absolute `FOUNDER_DATA_ROOT` for Local Shiny Runs**: `shiny::runApp("deployCalcium")` and `shiny::shinyAppFile("deployCalcium/app.R")` temporarily `setwd()` into `deployCalcium/`. Passing a relative `FOUNDER_DATA_ROOT=staging/FounderCalciumStudy` fails to locate `manifest.csv`; always pass an absolute path (`FOUNDER_DATA_ROOT="$PWD/staging/FounderCalciumStudy"`) when testing `backend=local`.
 2. **GitHub Metadata Before `rsconnect::writeManifest()`**: Local `R CMD INSTALL` omits `RemoteType: github` from installed `DESCRIPTION` files. Always install `byandell/dataStore`, `byandell-sysgen/foundr`, and `byandell-sysgen/foundrShiny` from GitHub (via `pak::pak()` or `renv::install()`) prior to running `rsconnect::writeManifest()`.
 
-### Remaining Manual Steps (Requires S3 CLI & Credentials)
-- Push `byandell/dataStore`, `byandell-sysgen/foundr`, and `byandell-sysgen/foundrShiny`, then regenerate `deployCalcium/manifest.json` (`rsconnect::writeManifest("deployCalcium")`) so it records `byandell/dataStore` with zero `FounderData` entries.
-- Install/configure `aws` CLI or `rclone` with write credentials and sync `staging/FounderCalciumStudy/` to `s3://<SHARED_BUCKET>/FounderCalciumStudy/` (preview with `--dryrun` / `--dry-run` first).
-- Run Section 4.2–4.3 S3 connectivity and `FOUNDER_ETAG_CHECK_MODE=always` checks using read-only credentials, and fill in the `s3` cold/warm benchmark columns above.
+### Remaining Manual Steps (Requires S3 Credentials)
+- Push `byandell/dataStore`, `byandell-sysgen/foundr`, and `byandell-sysgen/foundrShiny`, and push the regenerated `deployCalcium/manifest.json` (`byandell/dataStore`, zero `FounderData` entries) to GitHub.
+- *(Done via Globus or sync via AWS CLI / `rclone`)*: Ensure `staging/FounderCalciumStudy/` is uploaded to `s3://<SHARED_BUCKET>/FounderCalciumStudy/` (see [Globus File Manager instructions](https://byandell.github.io/DocumentTools/github/connect/s3bucket/#option-3-globus-file-manager-institutional-s3-collections)).
+- Once read-only `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` are available, run Section 4.2–4.3 S3 connectivity and `FOUNDER_ETAG_CHECK_MODE=always` checks, and fill in the `s3` cold/warm benchmark columns above.
 - Configure Posit Connect **Vars** and publish `deployCalcium/` via git-backed publishing (`manifest.json`).

@@ -91,6 +91,10 @@ rclone sync staging/<StudyPrefix>/ <rclone_remote>:<SHARED_BUCKET>/<StudyPrefix>
 rclone sync staging/<StudyPrefix>/ <rclone_remote>:<SHARED_BUCKET>/<StudyPrefix>/ --progress
 ```
 
+### Using Globus File Manager (Institutional S3 Collections)
+
+If your S3 bucket is exposed as a Globus collection, transfer the `<StudyPrefix>` folder from your local `staging/` directory to the S3 bucket root (`/`) using Globus Connect Personal (with sync enabled for updates). See [Option 3: Globus File Manager (DocumentTools)](https://byandell.github.io/DocumentTools/github/connect/s3bucket/#option-3-globus-file-manager-institutional-s3-collections) for step-by-step instructions and how to map Globus `Collection`/`Path` to `FOUNDER_S3_BUCKET`/`FOUNDER_S3_PREFIX`.
+
 ## 4. Verify S3 Freshness & ETag Refresh
 
 After syncing updated data, apps running with `FOUNDER_ETAG_CHECK_MODE=on_stale` automatically refresh cached objects once `FOUNDER_ETAG_CHECK_TTL_SECONDS` (default `600` seconds) elapses. For immediate verification in a local test session, set `FOUNDER_ETAG_CHECK_MODE=always`.
