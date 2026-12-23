@@ -103,7 +103,38 @@ Keep all templates strictly study-agnostic (`FOUNDER_*` / `AWS_*` env vars, `<St
 
 ## 6. Retire `byandell-sysgen/FounderData` *(Manual Final Step)*
 
-Once `foundr`, `foundrShiny`, `FounderCalciumStudy`, `FounderTools`, `AttieLabData`, and `FounderData` are committed and pushed:
+Once `foundr`, `foundrShiny`, `FounderCalciumStudy`, `FounderTools`, and `AttieLabData` are committed and pushed, retire `byandell-sysgen/FounderData` in three steps:
 
-1. Archive `byandell-sysgen/FounderData` on GitHub (**Settings → Danger Zone → Archive this repository**, or `gh repo archive byandell-sysgen/FounderData --yes`).
-2. Optionally remove the legacy `FounderData` package from your local R library (`remove.packages("FounderData")`) to ensure no scripts accidentally depend on it.
+### 1. Commit and push the deprecation notice *(must be done before archiving)*
+
+Archiving makes a repository read-only on GitHub, so commit and push the updated `README.md` banner first:
+
+```bash
+cd /Users/brianyandell/Documents/GitHub/byandell-sysgen/FounderData
+git status
+git add README.md
+git commit -m "Add deprecation notice pointing to byandell/dataStore and byandell-sysgen/foundr"
+git push origin main
+```
+
+### 2. Archive `byandell-sysgen/FounderData` on GitHub
+
+- **Option A — GitHub CLI (`gh`)**:
+  ```bash
+  gh repo archive byandell-sysgen/FounderData --yes
+  ```
+
+- **Option B — GitHub Web UI *(when `gh` is not installed or not authenticated)***:
+  1. Open `https://github.com/byandell-sysgen/FounderData/settings` in your browser.
+  2. Scroll to the bottom **Danger Zone** section.
+  3. Click **Archive this repository**.
+  4. Type `byandell-sysgen/FounderData` to confirm, then click **I understand the consequences, archive this repository**.
+
+### 3. Remove legacy `FounderData` from your local R library *(optional)*
+
+Removing the local installation guarantees no scripts or `renv` snapshots accidentally resolve to the deprecated package:
+
+```bash
+Rscript -e 'if ("FounderData" %in% rownames(installed.packages())) remove.packages("FounderData")'
+Rscript -e 'cat("FounderData installed:", "FounderData" %in% rownames(installed.packages()), "\n")'
+```
