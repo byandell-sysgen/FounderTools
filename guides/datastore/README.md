@@ -11,8 +11,9 @@ Refactoring `byandell-sysgen/FounderData` by extracting its generic local/S3, mu
 
 ## In This Section
 
-- [Prompt, Verification & Plan](plan.md) — Original prompt, empirical audit of `FounderData` and `AttieLab-QTL-Viewer`, CRAN/Bioconductor comparison, and 5-phase Option 1 execution plan.
-- [Phase 1: Scaffold & Verify `byandell/dataStore`](phase1.md) — Extracting and decoupling the generic storage/cache/FST package and running `devtools::check()`.
+- [Prompt, Verification & Plan](plan.md) — Original prompt, empirical audit of `FounderData` and `AttieLab-QTL-Viewer`, CRAN/Bioconductor comparison, and Option 1 execution plan.
+- [Phase 1: Scaffold & Verify `byandell/dataStore`](phase1.md) — Extracting and decoupling the generic storage/cache/FST package, scaffolding `AGENTS.md`, and running `devtools::check()`.
+- [Phase 2: Relocate Layer 2 to `foundr` & Migrate Consumers](phase2.md) — Moving Founder-specific store builders/accessors into `foundr` and migrating `foundrShiny` and `FounderCalciumStudy`.
 
 ## Related Sections
 

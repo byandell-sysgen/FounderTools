@@ -66,10 +66,8 @@ Neither CRAN nor Bioconductor has a package named `dataStore` or `datastore`, an
 
 ---
 
-## 4. 5-Phase Execution Plan (`DocumentTools` Skills)
+## 4. Phased Execution Plan (`DocumentTools` Skills)
 
-1. **Phase 1 — Scaffold & Decouple `byandell/dataStore`** (`r-workflow-package` skill): Extract Layer 1 into `/Users/brianyandell/Documents/GitHub/dataStore`, generalize env-var prefixes and FST/prewarm APIs, write offline `testthat` tests, and pass `devtools::document()`, `devtools::test()`, and `devtools::check()` (0 errors, 0 warnings). See [Phase 1 Guide](phase1.md).
-2. **Phase 2 — Scaffold `AGENTS.md`** (`agents-craft` skill): Create concise CRAFT `AGENTS.md` in `dataStore` (excluded in `.Rbuildignore`) and update `AGENTS.md` in `FounderTools`, `foundr`, and `foundrShiny`.
-3. **Phase 3 — Relocate Layer 2 to `foundr` & Update Consumers**: Move Founder-specific store builder/accessors into `byandell-sysgen/foundr`, update `foundrShiny` and `FounderCalciumStudy`, and verify with `devtools::check()`.
-4. **Phase 4 — Back-Trace & Update Documentation** (`check-links` & `refactor-docs` skills): Update `FounderTools` (`suite/`, `storage/`, `deploy/`, `roadmap/`, `FounderTools.code-workspace`) and `AttieLabData` references; audit links with `scripts/check_links.py`.
-5. **Phase 5 — GitHub Repository Creation / Transfer** *(manual)*: User creates `https://github.com/byandell/dataStore`, pushes local commits, and archives `byandell-sysgen/FounderData`.
+1. **Phase 1 — Scaffold & Decouple `byandell/dataStore`** *(Completed)* (`r-workflow-package` & `agents-craft` skills): Extract Layer 1 into `/Users/brianyandell/Documents/GitHub/dataStore`, generalize env-var prefixes and FST/prewarm APIs, scaffold `dataStore/AGENTS.md`, write offline `testthat` tests, and pass `devtools::document()`, `devtools::test()`, and `devtools::check()` (0 errors, 0 warnings, 0 notes). See [Phase 1 Guide](phase1.md).
+2. **Phase 2 — Relocate Layer 2 to `foundr` & Migrate Consumers** *(Planned)* (`r-workflow-package` & `agents-craft` skills): Move Founder-specific store builder/accessors into `byandell-sysgen/foundr` (backed by `byandell/dataStore`), migrate `foundrShiny` and `FounderCalciumStudy`, update `AGENTS.md` in `foundr` and `foundrShiny`, and verify with `devtools::check()`. See [Phase 2 Guide](phase2.md).
+3. **Phase 3 — Back-Trace & Update Documentation & Archive `FounderData`** *(Planned)* (`check-links` & `refactor-docs` skills): Update `FounderTools` (`suite/`, `storage/`, `deploy/`, `roadmap/`, `AGENTS.md`, `FounderTools.code-workspace`) and `AttieLabData` references, audit links with `scripts/check_links.py`, and archive `byandell-sysgen/FounderData` on GitHub.

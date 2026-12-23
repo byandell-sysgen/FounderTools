@@ -55,6 +55,30 @@ devtools::check("/Users/brianyandell/Documents/GitHub/dataStore", quiet = FALSE)
 
 ## 4. Next Steps
 
-- **Manual GitHub init (when ready)**: Initialize git in `/Users/brianyandell/Documents/GitHub/dataStore`, create `https://github.com/byandell/dataStore`, commit, and push (or hold until Phase 3 is verified locally via `devtools::install("/Users/brianyandell/Documents/GitHub/dataStore")`).
-- **Phase 3**: Relocate Founder-specific Layer 2 (`foundrStore()`, `foundr_build_fst_store()`, `get_trait_*()`, `get_timetraits()`, `inst/scripts/prepare_foundr_fst.R`) into `byandell-sysgen/foundr` importing `dataStore`, and update `foundrShiny` and `FounderCalciumStudy`.
-- **Phase 4**: Update `FounderTools` (`suite/`, `storage/`, `deploy/`, `roadmap/`, `AGENTS.md`, `FounderTools.code-workspace`) and `AttieLabData` references, and run `scripts/check_links.py`.
+- **Manual GitHub init & push (when ready)**: Initialize git in `/Users/brianyandell/Documents/GitHub/dataStore`, create `https://github.com/byandell/dataStore`, commit, and push:
+
+  ```bash
+  cd /Users/brianyandell/Documents/GitHub/dataStore
+  git init -b main
+  git add .
+  git commit -m "Initial commit of dataStore package"
+
+  # Option A: Create remote repo and push via GitHub CLI
+  gh repo create byandell/dataStore --public --source=. --remote=origin --push
+
+  # Option B: Or, after creating an empty repo on GitHub (https://github.com/new)
+  git remote add origin https://github.com/byandell/dataStore.git
+  git push -u origin main
+  ```
+
+  To install locally before or after pushing (for Phase 3 development):
+
+  ```bash
+  Rscript -e 'pak::local_install("/Users/brianyandell/Documents/GitHub/dataStore")'
+  # Or after pushing to GitHub:
+  Rscript -e 'pak::pak("byandell/dataStore")'
+  ```
+
+- **Upcoming Phases (deferred — not part of Phase 1)**:
+  - **Phase 2** ([Phase 2 Guide](phase2.md)): Relocate Founder-specific Layer 2 (`foundrStore()`, `foundr_build_fst_store()`, `get_trait_*()`, `get_timetraits()`, `inst/scripts/prepare_foundr_fst.R`) into `byandell-sysgen/foundr` importing `dataStore`, migrate `foundrShiny` and `FounderCalciumStudy`, and update `AGENTS.md` in `foundr` and `foundrShiny`. *(Note: `dataStore/AGENTS.md` was already scaffolded in Phase 1.)*
+  - **Phase 3**: Update `FounderTools` (`suite/`, `storage/`, `deploy/`, `roadmap/`, `AGENTS.md`, `FounderTools.code-workspace`) and `AttieLabData` references, run `scripts/check_links.py`, and retire/archive `byandell-sysgen/FounderData`.
