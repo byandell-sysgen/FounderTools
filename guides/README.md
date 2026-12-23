@@ -10,11 +10,8 @@ Detailed architecture design notes and phase-by-phase implementation guides for 
 
 ## In This Section
 
-- [Design Plan](design.md) — Problem diagnosis, multi-repository suite architecture, FST/S3 schema design, and cross-package implementation blueprint.
-- [Phase 1: FounderTools Metarepo](phase1.md) — Scaffolding `byandell-sysgen/FounderTools`, Just-the-Docs layout, and GitHub Pages setup.
-- [Phase 2: FounderData Package](phase2.md) — Building `byandell-sysgen/FounderData` with S3/local I/O, LRU cache, FST row slicing, and store builder.
-- [Phase 3: foundrShiny Migration](phase3.md) — Refactoring `byandell-sysgen/foundrShiny` to consume `FounderData` with full legacy RDS compatibility.
-- [Phase 4: FounderCalciumStudy Pilot](phase4.md) — Piloting FST store creation, shared S3 sync, and zero-data deployment on `AttieLab-Systems-Genetics/FounderCalciumStudy`.
+- [Design & Migration](design/README.md) — Original S3/FST architecture design plan and Phases 1–4 migration guides (`FounderTools`, `FounderData`, `foundrShiny`, `FounderCalciumStudy`).
+- [dataStore Refactor](datastore/README.md) — Verification, Option 1 architectural plan, and phase guides for extracting the generic S3/local/LRU/FST engine into `byandell/dataStore` and relocating Founder-specific store accessors into `foundr`.
 
 ## Related Sections
 

@@ -1,6 +1,7 @@
 ---
 title: "Phase 3: foundrShiny Migration"
-parent: "Guides"
+grand_parent: "Guides"
+parent: "Design & Migration"
 nav_order: 4
 ---
 
@@ -13,7 +14,7 @@ Keeping `foundrShiny` strictly storage-agnostic ensures:
 2. **Seamless dual-mode operation**: both `foundrServer()` and direct `panelServer()` / standalone `*App()` callers accept either a `FounderData::foundrStore()` object (`foundr_store`) or legacy in-memory data frames/lists without changing existing module signatures.
 3. **Snappier UI**: boot reads only tiny pinned metadata (`manifest.csv`, `datasets.rds`, `terms_index.rds`, `timetraits_index.rds`), trait views read only contiguous FST row slices, and hot reactives use `shiny::bindCache()` and `shiny::debounce()`.
 
-*(See [design.md](./design.md), [phase2.md](./phase2.md), [Architecture & Data Flow](../suite/architecture.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide context.)*
+*(See [design.md](./design.md), [phase2.md](./phase2.md), [Architecture & Data Flow](../../suite/architecture.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
 
 ---
 
@@ -25,7 +26,7 @@ Before modifying `foundrShiny`:
    - Push `byandell-sysgen/FounderData` to GitHub so `Remotes: byandell-sysgen/FounderData` in `foundrShiny/DESCRIPTION` resolves cleanly (and install `FounderData` into your local R library via `devtools::install("../FounderData")`).
    - Commit and push `byandell-sysgen/FounderTools` so the `FounderData` / `FOUNDER_*` docs and `guides/phase1.md`–`phase3.md` are checkpointed.
 2. **Open the Multi-Folder Workspace**:
-   - Open [FounderTools.code-workspace](../FounderTools.code-workspace) in Antigravity IDE / VS Code so `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony` are all active together.
+   - Open [FounderTools.code-workspace](../../FounderTools.code-workspace) in Antigravity IDE / VS Code so `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony` are all active together.
 3. **Start a Fresh Conversation for Phase 3**:
    - Start a new chat once the multi-folder workspace is open so the agent has direct read/write access to both `FounderTools` and `foundrShiny` (plus read access to `FounderData` and `foundr`).
    - Kick off by auditing the current `foundrShiny` R files against the plan below before making edits.

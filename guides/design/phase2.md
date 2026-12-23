@@ -1,6 +1,7 @@
 ---
 title: "Phase 2: FounderData Package"
-parent: "Guides"
+grand_parent: "Guides"
+parent: "Design & Migration"
 nav_order: 3
 ---
 
@@ -14,7 +15,7 @@ Keeping storage I/O and preprocessing in `FounderData` ensures:
 2. **Writer and reader stay version-locked**: `foundr_build_fst_store()` and `foundrStore()` / `get_trait_*()` evolve together in one package.
 3. **Non-Shiny consumers stay lightweight**: `foundrHarmony`, study harmonization pipelines, and Quarto/R analyses can build or query FST/S3 stores without pulling in `shiny`, `plotly`, `DT`, or `bslib`.
 
-*(See [design.md](./design.md), [S3 Bucket Layout & Config](../storage/s3_layout.md), [Data Preparation & Sync](../storage/data_prep.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide architecture and schema specs.)*
+*(See [design.md](./design.md), [S3 Bucket Layout & Config](../../storage/s3_layout.md), [Data Preparation & Sync](../../storage/data_prep.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide architecture and schema specs.)*
 
 ---
 
@@ -45,7 +46,7 @@ gh repo create byandell-sysgen/FounderData --public --clone
 Keep `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary workspace and add sibling repositories to a multi-folder workspace:
 
 - **In Antigravity IDE / VS Code**: Open **File → Add Folder to Workspace...** (or `⌘⇧P` → **Workspaces: Add Folder to Workspace...**), select `~/Documents/GitHub/byandell-sysgen/FounderData`, and click **Add**.
-- **Saved Workspace File**: Open [FounderTools.code-workspace](../FounderTools.code-workspace) directly to load `FounderTools` (`.`), `FounderData` (`../FounderData`), `foundr` (`../foundr`), `foundrShiny` (`../foundrShiny`), and `foundrHarmony` (`../foundrHarmony`) together (excluded from Jekyll builds via `"*.code-workspace"` in [\_config.yml](../_config.yml)).
+- **Saved Workspace File**: Open [FounderTools.code-workspace](../../FounderTools.code-workspace) directly to load `FounderTools` (`.`), `FounderData` (`../FounderData`), `foundr` (`../foundr`), `foundrShiny` (`../foundrShiny`), and `foundrHarmony` (`../foundrHarmony`) together (excluded from Jekyll builds via `"*.code-workspace"` in [\_config.yml](../../_config.yml)).
 
 ---
 
@@ -129,7 +130,7 @@ Implement the package bottom-up in 9 focused modules, mirroring the proven archi
 ### Step 1: `R/config.R` — Configuration & Logging
 
 - Package-private `.foundr_cfg_env` environment caching resolved settings.
-- Export `foundr_config()` and `foundr_config_refresh()` resolving all `FOUNDER_*` and `AWS_*` environment variables defined in [S3 Bucket Layout & Config](../storage/s3_layout.md):
+- Export `foundr_config()` and `foundr_config_refresh()` resolving all `FOUNDER_*` and `AWS_*` environment variables defined in [S3 Bucket Layout & Config](../../storage/s3_layout.md):
   - `FOUNDER_DATA_BACKEND` (`"local"` | `"s3"`, default `"local"`).
   - `FOUNDER_DATA_ROOT` (default `"."`).
   - `FOUNDER_S3_BUCKET`, `FOUNDER_S3_PREFIX`, `FOUNDER_S3_ENDPOINT`, `FOUNDER_S3_REGION` (fallback `AWS_DEFAULT_REGION`, default `"us-east-1"`), `FOUNDER_S3_FORCE_PATH_STYLE` (default `TRUE`).
@@ -230,14 +231,14 @@ Target: **0 errors, 0 warnings** (and 0 unexpected notes).
 2. **`FounderTools` Sync (Completed)**:
    - Updated all 20 matching files across `FounderTools` (`AGENTS.md`, `README.md`, `suite/`, `storage/`, `deploy/`, `roadmap/`, and `guides/`) from `foundrData` → `FounderData` and `FOUNDR_*` → `FOUNDER_*`.
 3. **Multi-Folder Workspace (`FounderTools.code-workspace`)**:
-   - Added [FounderTools.code-workspace](../FounderTools.code-workspace) linking `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony`, and added `"*.code-workspace"` to `exclude:` in [\_config.yml](../_config.yml).
+   - Added [FounderTools.code-workspace](../../FounderTools.code-workspace) linking `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony`, and added `"*.code-workspace"` to `exclude:` in [\_config.yml](../../_config.yml).
 
 ---
 
 ## 6. Phase 2 Execution Log & Decisions
 
 - Created and cloned `byandell-sysgen/FounderData` locally at `~/Documents/GitHub/byandell-sysgen/FounderData`.
-- Added [FounderTools.code-workspace](../FounderTools.code-workspace) for multi-folder workspace coordination (`FounderTools`, `FounderData`, `foundr`, `foundrShiny`, `foundrHarmony`) and excluded `"*.code-workspace"` in [\_config.yml](../_config.yml).
+- Added [FounderTools.code-workspace](../../FounderTools.code-workspace) for multi-folder workspace coordination (`FounderTools`, `FounderData`, `foundr`, `foundrShiny`, `foundrHarmony`) and excluded `"*.code-workspace"` in [\_config.yml](../../_config.yml).
 - Crafted `FounderData/AGENTS.md` using the `agents-craft` skill (CRAFT framework, excluded in `.Rbuildignore`).
 - Scaffolded `DESCRIPTION`, `LICENSE` (MIT), `README.md`, `.Rbuildignore`, `.gitignore`, and `R/FounderData-package.R`.
 - Implemented all 8 core R modules plus CLI wrapper with explicit `pkg::func()` namespacing and `roxygen2` markdown documentation:
@@ -255,4 +256,4 @@ Target: **0 errors, 0 warnings** (and 0 unexpected notes).
   - `devtools::test()`: **101 passed, 0 failed, 0 warnings, 0 skipped**.
   - `devtools::check()`: **0 errors, 0 warnings, 0 notes**.
   - `Rscript inst/scripts/prepare_foundr_fst.R --help`: verified clean CLI usage output.
-- Ready for manual `git add` / `git commit` / `git push` in `FounderData` (and `FounderTools`), then opening [FounderTools.code-workspace](../FounderTools.code-workspace) and starting a new conversation for Phase 3 ([phase3.md](./phase3.md)).
+- Ready for manual `git add` / `git commit` / `git push` in `FounderData` (and `FounderTools`), then opening [FounderTools.code-workspace](../../FounderTools.code-workspace) and starting a new conversation for Phase 3 ([phase3.md](./phase3.md)).

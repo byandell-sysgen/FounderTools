@@ -1,6 +1,7 @@
 ---
 title: "Phase 1: FounderTools Metarepo"
-parent: "Guides"
+grand_parent: "Guides"
+parent: "Design & Migration"
 nav_order: 2
 ---
 
@@ -50,7 +51,7 @@ gh repo create byandell-sysgen/FounderTools --public --clone
 
 ## 2. Make `FounderTools` Your Primary Workspace
 
-Open `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary active workspace for all future Founder suite development. Rather than working out of `foundrShiny` and adding `FounderTools` on the side, reverse the workflow: coordinate from `FounderTools` and add sibling repositories (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`, `FounderCalciumStudy`, `FounderDietStudy`, etc.) to a multi-folder workspace (**File → Add Folder to Workspace...**, or open [FounderTools.code-workspace](../FounderTools.code-workspace), added in Phase 2) as needed for each migration phase.
+Open `~/Documents/GitHub/byandell-sysgen/FounderTools` as the primary active workspace for all future Founder suite development. Rather than working out of `foundrShiny` and adding `FounderTools` on the side, reverse the workflow: coordinate from `FounderTools` and add sibling repositories (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`, `FounderCalciumStudy`, `FounderDietStudy`, etc.) to a multi-folder workspace (**File → Add Folder to Workspace...**, or open [FounderTools.code-workspace](../../FounderTools.code-workspace), added in Phase 2) as needed for each migration phase.
 
 ### Craft `AGENTS.md` First
 
@@ -62,7 +63,7 @@ After moving the planning chats (`phase1.md`, `streamline.md`) from `../foundrSh
 
 **Result:**
 
-- Created [AGENTS.md](../AGENTS.md) (28 lines) using the `agents-craft` skill (CRAFT framework: `Context`, `Role`, `Action & Verification`, `Format & Conventions`, `Tone & Collaboration`).
+- Created [AGENTS.md](../../AGENTS.md) (28 lines) using the `agents-craft` skill (CRAFT framework: `Context`, `Role`, `Action & Verification`, `Format & Conventions`, `Tone & Collaboration`).
 - Added `nav_exclude: true` YAML frontmatter for Just-the-Docs and avoided duplicating universal rules from `~/.agents/AGENTS.md`.
 - Documented suite boundaries (`FounderData`, `foundrShiny`, `foundrHarmony`, study repos), study-agnostic `deploy/` template rules (`FOUNDER_*` / `AWS_*` env vars, `<StudyPrefix>/` placeholders), and Jekyll exclusions (`AGENTS.md`, `guides/`, and template files).
 - Verified 28 lines and a single `# H1` heading (`# AGENTS.md — FounderTools`).

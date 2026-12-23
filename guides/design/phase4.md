@@ -1,6 +1,7 @@
 ---
 title: "Phase 4: FounderCalciumStudy Pilot"
-parent: "Guides"
+grand_parent: "Guides"
+parent: "Design & Migration"
 nav_order: 5
 ---
 
@@ -11,10 +12,10 @@ Phase 4 validates the end-to-end study-repo workflow from [Design Plan Section 4
 Executing the pilot on `FounderCalciumStudy` proves out four critical links in the architecture:
 1. **Generic FST store creation**: converting harmonized study RDS outputs into the standardized FST + `*_rows.fst` layout via `FounderData::foundr_build_fst_store()` without requiring `foundrShiny` in the data-prep step.
 2. **Shared S3 bucket sync & isolation**: uploading the staged store under `FounderCalciumStudy/` in the shared S3 bucket and verifying read-only prefix-scoped access and ETag cache refresh.
-3. **Zero-data deployment bundle**: replacing bundled `.rds` files in `deploy/` with a parameterized `app.R` from [Posit Connect Deployment](../deploy/posit_connect/README.md), `renv.lock`, and `manifest.json`.
+3. **Zero-data deployment bundle**: replacing bundled `.rds` files in `deploy/` with a parameterized `app.R` from [Posit Connect Deployment](../../deploy/posit_connect/README.md), `renv.lock`, and `manifest.json`.
 4. **Empirical parity & performance**: benchmarking startup time, peak RAM, and cold- vs. warm-cache latency against the legacy RDS deployment.
 
-*(See [design.md](./design.md), [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/), [S3 Bucket Layout & Config](../storage/s3_layout.md), [Data Preparation & Sync](../storage/data_prep.md), and [Migration Roadmap](../roadmap/README.md) for suite-wide context.)*
+*(See [design.md](./design.md), [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/), [S3 Bucket Layout & Config](../../storage/s3_layout.md), [Data Preparation & Sync](../../storage/data_prep.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
 
 ---
 
@@ -30,7 +31,7 @@ Before modifying `FounderCalciumStudy`:
    - Add `FounderCalciumStudy` to your multi-folder workspace alongside `FounderTools` (keeping `FounderData`, `foundrShiny`, and `foundr` read-only unless a pilot defect surfaces).
 3. **Confirm S3 Access & Credentials** *(outside Git)*:
    - Confirm the shared S3 bucket name (`FOUNDER_S3_BUCKET`), endpoint (`FOUNDER_S3_ENDPOINT`, if using UW on-prem S3/MinIO), region (`FOUNDER_S3_REGION`), and path-style setting (`FOUNDER_S3_FORCE_PATH_STYLE`).
-   - Have a **write-capable** credential (CLI profile or `rclone` remote) for syncing `staging/FounderCalciumStudy/` to `s3://<SHARED_BUCKET>/FounderCalciumStudy/`, and a **read-only** IAM key pair scoped to `FounderCalciumStudy/*` (see [Read-Only IAM Policy Template](../storage/s3_layout.md#read-only-iam-policy-template)) for app testing and Posit Connect **Vars**.
+   - Have a **write-capable** credential (CLI profile or `rclone` remote) for syncing `staging/FounderCalciumStudy/` to `s3://<SHARED_BUCKET>/FounderCalciumStudy/`, and a **read-only** IAM key pair scoped to `FounderCalciumStudy/*` (see [Read-Only IAM Policy Template](../../storage/s3_layout.md#read-only-iam-policy-template)) for app testing and Posit Connect **Vars**.
 4. **Start a Fresh Conversation for Phase 4 Execution**:
    - Begin with a read-only audit of `FounderCalciumStudy` (existing harmonization outputs, `deploy/*/app.R`, `customSettings`, `help.md`, `.gitignore`) before editing any files.
 
@@ -53,7 +54,7 @@ Before building the FST store or updating `app.R`, record the current study conf
 
 ## 3. Build & Validate the Local Staged FST Store
 
-Following the generic study-repo workflow in [Design Plan Section 4](./design.md#4-generic-preprocessing--study-repo-workflow) and [Data Preparation & Sync](../storage/data_prep.md):
+Following the generic study-repo workflow in [Design Plan Section 4](./design.md#4-generic-preprocessing--study-repo-workflow) and [Data Preparation & Sync](../../storage/data_prep.md):
 
 1. **Gitignore Staging & Secrets**:
    Ensure `FounderCalciumStudy/.gitignore` excludes:
@@ -205,9 +206,9 @@ Launch `shiny::runApp("deployCalcium", port = 3838)` first with `FOUNDER_DATA_BA
 | Cached trait / tab latency (ms) | `32.0` | `4.0` (8x faster) | *Pending S3 sync* | *Pending S3 sync* |
 
 ### Posit Connect / Docker Smoke Test
-1. Configure Posit Connect **Vars** (see [Posit Connect Deployment](../deploy/posit_connect/README.md#2-configure-posit-connect-vars)) with `FOUNDER_DATA_BACKEND=s3`, `FOUNDER_S3_PREFIX=FounderCalciumStudy/`, `FOUNDER_CACHE_DIR=/tmp/foundr_cache`, `FOUNDER_ETAG_CHECK_MODE=on_stale`, and encrypted read-only `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
+1. Configure Posit Connect **Vars** (see [Posit Connect Deployment](../../deploy/posit_connect/README.md#2-configure-posit-connect-vars)) with `FOUNDER_DATA_BACKEND=s3`, `FOUNDER_S3_PREFIX=FounderCalciumStudy/`, `FOUNDER_CACHE_DIR=/tmp/foundr_cache`, `FOUNDER_ETAG_CHECK_MODE=on_stale`, and encrypted read-only `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
 2. Deploy via git-backed publishing (`manifest.json`) or Docker (`./launch_Rshiny.sh`), verify startup logs, and exercise all tabs in the deployed app.
-3. Record any friction points or fixes needed before scaling up to `FounderDietStudy` in Phase 5, and update the live app link in [Packages & Study Repos](../suite/packages.md#foundercalciumstudy-phase-4-pilot) and [Migration Roadmap](../roadmap/README.md).
+3. Record any friction points or fixes needed before scaling up to `FounderDietStudy` in Phase 5, and update the live app link in [Packages & Study Repos](../../suite/packages.md#foundercalciumstudy-phase-4-pilot) and [Migration Roadmap](../../roadmap/README.md).
 
 ---
 

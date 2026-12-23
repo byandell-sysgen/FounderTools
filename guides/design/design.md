@@ -1,6 +1,7 @@
 ---
 title: "Design Plan"
-parent: "Guides"
+grand_parent: "Guides"
+parent: "Design & Migration"
 nav_order: 1
 ---
 
