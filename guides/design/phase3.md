@@ -7,6 +7,9 @@ nav_order: 4
 
 # Phase 3: Migrate `byandell-sysgen/foundrShiny` to Consume `FounderData`
 
+> [!NOTE]
+> **Historical Record (`FounderData` → `foundr` + `dataStore`)**: Phase 3 initially wired `foundrShiny` to the intermediate `byandell-sysgen/FounderData` package. In [dataStore Phase 2](../datastore/phase2.md), those calls were migrated to `foundr::*` (backed by [`byandell/dataStore`](https://github.com/byandell/dataStore)), removing `FounderData` from `foundrShiny/DESCRIPTION`. This page is preserved as the historical Phase 3 implementation log; for the current API boundary, see [Architecture & Data Flow](../../suite/architecture.md) and [dataStore Phase 2](../datastore/phase2.md).
+
 Phase 3 refactors `byandell-sysgen/foundrShiny` to consume the lazy S3/FST data layer provided by `byandell-sysgen/FounderData` (completed in [phase2.md](./phase2.md)) while preserving **100% backward compatibility** with legacy in-memory `traitData`, `traitSignal`, `traitStats`, and `traitModule` objects.
 
 Keeping `foundrShiny` strictly storage-agnostic ensures:
@@ -24,7 +27,7 @@ Before modifying `foundrShiny`:
 
 1. **Commit & Push `FounderTools` and `FounderData`** *(manual)*:
    - Push `byandell-sysgen/FounderData` to GitHub so `Remotes: byandell-sysgen/FounderData` in `foundrShiny/DESCRIPTION` resolves cleanly (and install `FounderData` into your local R library via `devtools::install("../FounderData")`).
-   - Commit and push `byandell-sysgen/FounderTools` so the `FounderData` / `FOUNDER_*` docs and `guides/phase1.md`–`phase3.md` are checkpointed.
+   - Commit and push `byandell-sysgen/FounderTools` so the `FounderData` / `FOUNDER_*` docs and `guides/design/phase1.md`–`phase3.md` are checkpointed.
 2. **Open the Multi-Folder Workspace**:
    - Open [FounderTools.code-workspace](../../FounderTools.code-workspace) in Antigravity IDE / VS Code so `FounderTools`, `FounderData`, `foundr`, `foundrShiny`, and `foundrHarmony` are all active together.
 3. **Start a Fresh Conversation for Phase 3**:

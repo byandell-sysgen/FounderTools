@@ -7,6 +7,9 @@ nav_order: 2
 
 # Phase 1: Scaffold `byandell-sysgen/FounderTools` Metarepo
 
+> [!NOTE]
+> **Historical Record**: References below to `FounderData` reflect the initial Phase 1–2 layout. `byandell-sysgen/FounderData` served as an intermediate step and was later refactored into [`byandell/dataStore`](https://github.com/byandell/dataStore) + `byandell-sysgen/foundr` (see [dataStore Refactor](../datastore/README.md) and current [Architecture & Data Flow](../../suite/architecture.md)).
+
 `byandell-sysgen/FounderTools` serves two roles:
 
 1. **Explaining repo for the Founder suite**: A public Just-the-Docs GitHub Pages site (`https://byandell-sysgen.github.io/FounderTools/`) introducing the multi-parent founder study ecosystem, explaining how the packages and study repos fit together, and linking to each repo and deployed app.

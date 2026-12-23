@@ -7,6 +7,9 @@ nav_order: 3
 
 # Phase 2: Build `byandell-sysgen/FounderData` R Package
 
+> [!NOTE]
+> **Superseded Intermediate Package**: `byandell-sysgen/FounderData` was built here as the intermediate proof-of-concept for the S3/FST data layer. Once validated, its generic S3/local I/O, LRU cache, and FST row-index engine were extracted into [`byandell/dataStore`](https://github.com/byandell/dataStore) ([dataStore Phase 1](../datastore/phase1.md)), and its Founder-specific store builder (`foundr_build_fst_store()`) and accessors (`foundrStore()`, `get_trait_*()`) were relocated into `byandell-sysgen/foundr` ([dataStore Phase 2](../datastore/phase2.md)). This page is preserved as the historical Phase 2 record; for current APIs, see [S3 & FST Data Layer](../../storage/README.md).
+
 `byandell-sysgen/FounderData` (renamed from `foundrData` to align with `FounderTools` and the `Founder*` study repositories) is a standalone, backend-agnostic R package that isolates the Founder suite's lazy data abstraction layer, multi-process S3/LRU disk cache, FST row-index sidecar reader, and FST store builder.
 
 Keeping storage I/O and preprocessing in `FounderData` ensures:

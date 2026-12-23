@@ -7,6 +7,9 @@ nav_order: 1
 
 # Streamline Founder Suite Data Flow
 
+> [!NOTE]
+> **Historical Blueprint (`FounderData` → `dataStore` + `foundr`)**: This document records the original architecture plan in which `byandell-sysgen/FounderData` served as the intermediate package isolating lazy S3/FST storage from `foundrShiny`. After Phases 2–3 proved the design, `FounderData` was split into two clean layers—generic S3/FST/LRU storage in [`byandell/dataStore`](https://github.com/byandell/dataStore) and Founder-specific store builders/accessors in `byandell-sysgen/foundr`—and `FounderData` was deprecated. For the current architecture and APIs, see [dataStore Refactor](../datastore/README.md), [Architecture & Data Flow](../../suite/architecture.md), and [S3 & FST Data Layer](../../storage/README.md).
+
 **Initial Prompt:**
 
 This package is set up to read data (`traitData`, `traitSignal`, `traitStats` and optional `traitModule`) from RDS files. As these files become larger, the app slows down substantially. I want to adopt something similar to <https://github.com/AttieLab-Systems-Genetics/AttieLab-QTL-Viewer-deployment/blob/main/DEVELOPER.md>,
