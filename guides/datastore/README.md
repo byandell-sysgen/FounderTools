@@ -15,6 +15,7 @@ Refactoring `byandell-sysgen/FounderData` by extracting its generic local/S3, mu
 - [Phase 1: Scaffold & Verify `byandell/dataStore`](phase1.md) — Extracting and decoupling the generic storage/cache/FST package, scaffolding `AGENTS.md`, and running `devtools::check()`.
 - [Phase 2: Relocate Layer 2 to `foundr` & Migrate Consumers](phase2.md) — Moving Founder-specific store builders/accessors into `foundr` and migrating `foundrShiny` and `FounderCalciumStudy`.
 - [Phase 3: Docs, Templates & Cleanup](phase3.md) — Updating `FounderTools` and `AttieLabData` docs/templates, auditing links, and archiving `FounderData`.
+- [Phase 4: Upgrade AttieLab-QTL-Viewer](phase4.md) — Planned refactor of `AttieLab-QTL-Viewer` (`qtlApp`) and its deployment repo to consume `byandell/dataStore` with zero breaking changes.
 
 ## Related Sections
 
