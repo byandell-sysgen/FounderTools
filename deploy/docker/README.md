@@ -6,13 +6,13 @@ nav_order: 2
 
 # Docker Deployment
 
-The generic Docker templates run `foundrShiny` + `FounderData` on `rocker/shiny-verse:4.4` with an on-disk LRU cache mounted at `/cache` and runtime configuration supplied via a gitignored `.env` file.
+The generic Docker templates run `foundrShiny` + `foundr` + `dataStore` on `rocker/shiny-verse:4.4` with an on-disk LRU cache mounted at `/cache` and runtime configuration supplied via a gitignored `.env` file.
 
 ## Template Files
 
 All files in [`deploy/docker/`](https://github.com/byandell-sysgen/FounderTools/tree/main/deploy/docker) are study-agnostic and excluded from Jekyll site builds:
 
-- `Dockerfile` — Builds a Shiny Server image on `rocker/shiny-verse:4.4` with `foundr`, `FounderData`, and `foundrShiny` installed.
+- `Dockerfile` — Builds a Shiny Server image on `rocker/shiny-verse:4.4` with `dataStore`, `foundr`, and `foundrShiny` installed.
 - `entrypoint.sh` — Propagates `FOUNDER_*` and `AWS_*` environment variables to `/srv/shiny-server/.Renviron`, prepares `/cache` permissions for the `shiny` user, and launches `shiny-server`.
 - `launch_Rshiny.sh` — Helper script to build and launch the container with `--env-file .env` and a persistent host cache mount.
 - `.env.example` — Template environment file with `<StudyPrefix>/` and `<SHARED_BUCKET>` placeholders.

@@ -6,7 +6,7 @@ has_children: true
 
 # Deployment Templates
 
-`FounderTools` maintains **study-agnostic** deployment templates for Shiny apps powered by `FounderData` and `foundrShiny`. Concrete study apps live in their respective study repositories (`AttieLab-Systems-Genetics/Founder*`) and parameterize these templates via `FOUNDER_*` / `AWS_*` environment variables and study-specific `customSettings`.
+`FounderTools` maintains **study-agnostic** deployment templates for Shiny apps powered by `dataStore`, `foundr`, and `foundrShiny`. Concrete study apps live in their respective study repositories (`AttieLab-Systems-Genetics/Founder*`) and parameterize these templates via `FOUNDER_*` / `AWS_*` environment variables and study-specific `customSettings`.
 
 ## In This Section
 

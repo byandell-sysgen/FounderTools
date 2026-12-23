@@ -6,11 +6,11 @@ nav_order: 1
 
 # S3 Bucket Layout & Config
 
-Study applications built on `FounderData` and `foundrShiny` share a single S3 bucket (the same bucket, endpoint, region, path-style setting, and IAM model used by [AttieLab-QTL-Viewer-deployment](https://github.com/AttieLab-Systems-Genetics/AttieLab-QTL-Viewer-deployment/blob/main/DEVELOPER.md)), isolated per study via `FOUNDER_S3_PREFIX`.
+Study applications built on `dataStore`, `foundr`, and `foundrShiny` share a single S3 bucket (the same bucket, endpoint, region, path-style setting, and IAM model used by [AttieLab-QTL-Viewer-deployment](https://github.com/AttieLab-Systems-Genetics/AttieLab-QTL-Viewer-deployment/blob/main/DEVELOPER.md)), isolated per study via `FOUNDER_S3_PREFIX`.
 
 ## Shared Bucket Prefix Convention
 
-Prefixes are configured per study repository—never hardcoded in `FounderData` or `foundrShiny`:
+Prefixes are configured per study repository—never hardcoded in `dataStore`, `foundr`, or `foundrShiny`:
 
 - `<StudyPrefix>/` — Generic template placeholder used across `FounderTools/deploy/`.
 - `FounderCalciumStudy/` — Pilot study app.
@@ -49,7 +49,7 @@ Each study prefix under `FOUNDER_S3_PREFIX` (or `FOUNDER_DATA_ROOT` when `FOUNDE
 
 ## Environment Variables (`FOUNDER_*` and `AWS_*`)
 
-`FounderData::foundr_config()` mirrors `AttieLab-QTL-Viewer`'s `QTLAPP_*` convention with generic `FOUNDER_*` names while keeping standard `AWS_*` credential variables:
+`foundr::foundr_config()` delegates to `dataStore::datastore_config(env_prefix = "FOUNDER")`, mirroring `AttieLab-QTL-Viewer`'s `QTLAPP_*` convention with generic `FOUNDER_*` names while keeping standard `AWS_*` credential variables:
 
 | Variable | Default | Description |
 | --- | --- | --- |

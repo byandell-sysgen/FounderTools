@@ -11,7 +11,7 @@ The Founder suite powers interactive exploration and statistical analysis of mul
 ## In This Section
 
 - [Architecture & Data Flow](architecture.md) — Multi-repository dependency graph, responsibility matrix, lazy FST/S3 data flow, and package `DESCRIPTION` boundaries.
-- [Packages & Study Repos](packages.md) — Guide to the reusable R packages (`foundr`, `FounderData`, `foundrShiny`, `foundrHarmony`) and study repositories (`FounderCalciumStudy`, `FounderDietStudy`).
+- [Packages & Study Repos](packages.md) — Guide to the reusable R packages (`dataStore`, `foundr`, `foundrShiny`, `foundrHarmony`) and study repositories (`FounderCalciumStudy`, `FounderDietStudy`).
 
 ## Related Sections
 

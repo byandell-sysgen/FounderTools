@@ -6,14 +6,14 @@ nav_order: 2
 
 # Data Preparation & Sync
 
-Data preparation runs inside each **study repository** (e.g., `FounderCalciumStudy`, `FounderDietStudy`) using `foundrHarmony` and `FounderData::foundr_build_fst_store()`. Keeping the writer (`foundr_build_fst_store()`) and reader (`foundrStore()`, `read_fst_traits()`) in `FounderData` guarantees schema parity without requiring Shiny packages in data-prep environments.
+Data preparation runs inside each **study repository** (e.g., `FounderCalciumStudy`, `FounderDietStudy`) using `foundrHarmony` and `foundr::foundr_build_fst_store()`. Keeping the Founder writer (`foundr_build_fst_store()`) and reader (`foundrStore()`, `get_trait_*()`) in `foundr`—backed by `byandell/dataStore`—guarantees schema parity across pipelines and Shiny apps.
 
 ## End-to-End Workflow
 
 ```mermaid
 flowchart LR
   RAW["Raw Study Data"] --> HARM["foundrHarmony / Study Harmonization"]
-  HARM --> BUILD["FounderData::foundr_build_fst_store()"]
+  HARM --> BUILD["foundr::foundr_build_fst_store()"]
   BUILD --> STAGE["Local Staging Dir (staging/<StudyPrefix>/)"]
   STAGE --> LOCAL["Local Smoke Test (FOUNDER_DATA_BACKEND=local)"]
   STAGE --> SYNC["aws s3 sync / rclone sync"]
@@ -25,7 +25,7 @@ flowchart LR
 After harmonization produces `traitData`, `traitSignal`, `traitStats` (and optional `traitModule`, `datasets`, and `help.md`), emit the standardized FST store to a local staging directory:
 
 ```r
-FounderData::foundr_build_fst_store(
+foundr::foundr_build_fst_store(
   traitData   = traitData,
   traitSignal = traitSignal,
   traitStats  = traitStats,
@@ -37,10 +37,10 @@ FounderData::foundr_build_fst_store(
 )
 ```
 
-For batch or scripted conversion from existing `.rds` files, `FounderData` also ships a generic CLI wrapper (`inst/scripts/prepare_foundr_fst.R`) supporting `--dry-run` and `--datasets`:
+For batch or scripted conversion from existing `.rds` files, `foundr` also ships a generic CLI wrapper (`inst/scripts/prepare_foundr_fst.R`) supporting `--dry-run` and `--datasets`:
 
 ```bash
-Rscript -e 'system.file("scripts/prepare_foundr_fst.R", package = "FounderData")'
+Rscript -e 'system.file("scripts/prepare_foundr_fst.R", package = "foundr")'
 Rscript /path/to/prepare_foundr_fst.R \
   --input-dir path/to/harmonized_rds \
   --output-dir staging/<StudyPrefix> \
@@ -55,9 +55,9 @@ Before syncing to S3, verify the staged store with `FOUNDER_DATA_BACKEND=local`:
 FOUNDER_DATA_BACKEND=local \
 FOUNDER_DATA_ROOT=staging/<StudyPrefix> \
 Rscript -e '
-  store <- FounderData::foundrStore()
-  print(FounderData::get_dataset_names(store))
-  print(FounderData::get_order_terms(store))
+  store <- foundr::foundrStore()
+  print(foundr::get_dataset_names(store))
+  print(foundr::get_order_terms(store))
 '
 ```
 

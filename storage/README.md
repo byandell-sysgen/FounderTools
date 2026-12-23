@@ -11,9 +11,9 @@ The Founder suite replaces eager monolithic `.rds` loading with a per-dataset `.
 ## In This Section
 
 - [S3 Bucket Layout & Config](s3_layout.md) — Shared S3 bucket prefix conventions, per-study directory schema, `FOUNDER_*` / `AWS_*` environment variables, and read-only IAM policy template.
-- [Data Preparation & Sync](data_prep.md) — End-to-end preprocessing workflow from `foundrHarmony` through `FounderData::foundr_build_fst_store()` to `aws s3 sync` / `rclone sync`.
+- [Data Preparation & Sync](data_prep.md) — End-to-end preprocessing workflow from `foundrHarmony` through `foundr::foundr_build_fst_store()` to `aws s3 sync` / `rclone sync`.
 
 ## Related Sections
 
-- [Architecture & Data Flow](../suite/architecture.md) — How `FounderData` and `foundrShiny` consume the FST/S3 store.
+- [Architecture & Data Flow](../suite/architecture.md) — How `dataStore`, `foundr`, and `foundrShiny` consume the FST/S3 store.
 - [Deployment Templates](../deploy/README.md) — Passing `FOUNDER_*` and `AWS_*` variables in Posit Connect and Docker.

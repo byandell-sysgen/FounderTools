@@ -55,7 +55,7 @@ Keep all templates strictly study-agnostic (`FOUNDER_*` / `AWS_*` env vars, `<St
 - **`deploy/docker/Dockerfile`** & **`deploy/docker/README.md`**: Replace `"byandell-sysgen/FounderData"` with `"byandell/dataStore"` (using `pak::pak` or `remotes::install_github`).
 
 ### D. Roadmap (`roadmap/README.md`)
-- Note under Phase 2 that `byandell-sysgen/FounderData` was subsequently refactored into `byandell/dataStore` (generic storage/cache/FST layer) + `byandell-sysgen/foundr` (Founder store schema & accessors), linking to [dataStore Refactor Guides](../guides/datastore/README.md).
+- Note under Phase 2 that `byandell-sysgen/FounderData` was subsequently refactored into `byandell/dataStore` (generic storage/cache/FST layer) + `byandell-sysgen/foundr` (Founder store schema & accessors), linking to [dataStore Refactor Guides](README.md).
 - Update Phase 4/5 bullet references from `FounderData::foundr_build_fst_store()` → `foundr::foundr_build_fst_store()`.
 
 ---
@@ -84,12 +84,26 @@ Keep all templates strictly study-agnostic (`FOUNDER_*` / `AWS_*` env vars, `<St
 
 ---
 
-## 5. Retire `byandell-sysgen/FounderData` *(Manual Final Step)*
+## 5. Empirical Execution & Verification Log *(Completed)*
 
-Once `foundr`, `foundrShiny`, `FounderCalciumStudy`, `FounderTools`, and `AttieLabData` are committed and pushed:
+- **Updated `FounderTools` active docs, templates, and workspace**:
+  - Root & workspace: `AGENTS.md`, `README.md`, `FounderTools.code-workspace` (`../FounderData` → `../../dataStore`).
+  - Docs: `suite/README.md`, `suite/architecture.md`, `suite/packages.md`, `storage/README.md`, `storage/s3_layout.md`, `storage/data_prep.md`, `roadmap/README.md`.
+  - Deployment templates: `deploy/README.md`, `deploy/posit_connect/README.md`, `deploy/posit_connect/app_template.R`, `deploy/docker/README.md`, `deploy/docker/Dockerfile`.
+- **Updated `AttieLabData`** *(separate peer metarepo at `../../attie/AttieLabData`, intentionally outside `FounderTools.code-workspace`; commit/push separately)*:
+  - `roadmap/repos.md` (line 29): Updated the `FounderTools` row in the Coordinated Repositories table from `foundr, FounderData, ...` to `byandell/dataStore, foundr, ...`.
+  - `guides/design.md` (lines 91 and 116): Updated the `CROSS_ORG` Mermaid diagram node (`FT[...]`) and the Coordinated Repository Matrix row for `FounderTools` to replace `FounderData` with `byandell/dataStore` + `foundr`.
+- **Prepared `FounderData` deprecation notice**: Added `[!IMPORTANT]` deprecation banner at the top of `byandell-sysgen/FounderData/README.md` pointing to `byandell/dataStore` and `byandell-sysgen/foundr`.
+- **Verification**:
+  - `grep -rn "FounderData"` across active `FounderTools` files (`AGENTS.md`, `README.md`, `FounderTools.code-workspace`, `suite/`, `storage/`, `deploy/`) and `AttieLabData`: **0 stale references**.
+  - Internal relative Markdown link audit across all 24 `.md` files in `FounderTools`: **0 broken relative links**.
+  - `DocumentTools/scripts/check_links.py`: **48/53 references HTTP 200** (including `https://github.com/byandell/dataStore`); the only 5 flagged entries were `http://localhost:3838` (local Docker preview) and 4× GitHub HTTP `429` rate-limit responses on `AttieLab-QTL-Viewer-deployment/blob/main/DEVELOPER.md` (not 404).
 
-1. Add a brief deprecation notice at the top of `byandell-sysgen/FounderData/README.md` pointing to:
-   - `https://github.com/byandell/dataStore` (generic local/S3, LRU cache, FST row-index layer)
-   - `https://github.com/byandell-sysgen/foundr` (Founder-specific `foundrStore()`, `foundr_build_fst_store()`, and `get_trait_*()` accessors)
-2. Archive `byandell-sysgen/FounderData` on GitHub (**Settings → Danger Zone → Archive this repository**, or `gh repo archive byandell-sysgen/FounderData --yes`).
-3. Optionally remove the local `FounderData` package from your R library (`remove.packages("FounderData")`) to guarantee no scripts accidentally depend on it.
+---
+
+## 6. Retire `byandell-sysgen/FounderData` *(Manual Final Step)*
+
+Once `foundr`, `foundrShiny`, `FounderCalciumStudy`, `FounderTools`, `AttieLabData`, and `FounderData` are committed and pushed:
+
+1. Archive `byandell-sysgen/FounderData` on GitHub (**Settings → Danger Zone → Archive this repository**, or `gh repo archive byandell-sysgen/FounderData --yes`).
+2. Optionally remove the legacy `FounderData` package from your local R library (`remove.packages("FounderData")`) to ensure no scripts accidentally depend on it.

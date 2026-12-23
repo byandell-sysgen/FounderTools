@@ -10,14 +10,14 @@ permalink: /
 
 ## Suite Repository Map
 
-The suite separates reusable R packages (`byandell-sysgen/foundr*`), study-specific harmonization and deployments (`AttieLab-Systems-Genetics/Founder*`), and suite-level coordination (`byandell-sysgen/FounderTools`):
+The suite separates reusable R packages (`byandell/dataStore`, `byandell-sysgen/foundr*`), study-specific harmonization and deployments (`AttieLab-Systems-Genetics/Founder*`), and suite-level coordination (`byandell-sysgen/FounderTools`):
 
 | Repository | Organization | Role | Status |
 | --- | --- | --- | --- |
 | [FounderTools](https://github.com/byandell-sysgen/FounderTools) | `byandell-sysgen` | Suite docs, S3 conventions, generic deployment templates, roadmap | Active |
-| [foundr](https://github.com/byandell-sysgen/foundr) | `byandell-sysgen` | Core statistical analysis, contrasts, and plotting | Active |
-| `FounderData` | `byandell-sysgen` | S3/local I/O, LRU disk cache, FST row slicing, store builder | Planned (Phase 2) |
-| [foundrShiny](https://github.com/byandell-sysgen/foundrShiny) | `byandell-sysgen` | Modular `bslib` Shiny UI and reactive servers | Active (Phase 3 migration) |
+| [dataStore](https://github.com/byandell/dataStore) | `byandell` | Generic local/S3 I/O, multi-process LRU disk cache, FST row-index slicing | Active |
+| [foundr](https://github.com/byandell-sysgen/foundr) | `byandell-sysgen` | Core statistical analysis, plotting, Founder FST store builder & `foundrStore()` accessors | Active |
+| [foundrShiny](https://github.com/byandell-sysgen/foundrShiny) | `byandell-sysgen` | Modular `bslib` Shiny UI and reactive servers | Active |
 | [foundrHarmony](https://github.com/byandell-sysgen/foundrHarmony) | `byandell-sysgen` | Data harmonization pipelines for multi-omics founder traits | Active |
 | [FounderCalciumStudy](https://github.com/AttieLab-Systems-Genetics/FounderCalciumStudy) | `AttieLab-Systems-Genetics` | Pilot study harmonization and Shiny app deployment | Active (Phase 4 pilot) |
 | [FounderDietStudy](https://github.com/AttieLab-Systems-Genetics/FounderDietStudy) | `AttieLab-Systems-Genetics` | Multi-omics diet study harmonization and Shiny deployments | Active (Phase 5 scale-up) |

@@ -8,8 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Founder suite packages from GitHub (pin tags/SHAs in study repos)
-RUN Rscript -e 'install.packages(c("remotes", "fst", "data.table", "paws.storage", "filelock", "future", "future.apply", "promises"), repos = "https://cloud.r-project.org")' \
-    && Rscript -e 'remotes::install_github(c("byandell-sysgen/foundr", "byandell-sysgen/FounderData", "byandell-sysgen/foundrShiny"), upgrade = "never")'
+RUN Rscript -e 'install.packages(c("pak", "fst", "data.table", "paws.storage", "filelock", "future", "future.apply", "promises"), repos = "https://cloud.r-project.org")' \
+    && Rscript -e 'pak::pak(c("byandell/dataStore", "byandell-sysgen/foundr", "byandell-sysgen/foundrShiny"), upgrade = FALSE)'
 
 # Prepare app directory and persistent disk cache mount point
 RUN mkdir -p /srv/shiny-server/app /cache \

@@ -3,21 +3,21 @@
 # Configure storage via FOUNDER_* and AWS_* environment variables (never hardcode secrets).
 
 library(shiny)
-library(FounderData)
+library(foundr)
 library(foundrShiny)
 
 options(shiny.sanitize.errors = FALSE)
 
 # Prewarm small pinned metadata from S3 (no-op when FOUNDER_DATA_BACKEND = "local")
-FounderData::prewarm_on_boot()
-store <- FounderData::foundrStore()
+foundr::foundr_prewarm_on_boot()
+store <- foundr::foundrStore()
 
 customSettings <- list(
-  help      = FounderData::local_path("help.md", must_exist = FALSE),
+  help      = foundr::foundr_local_path("help.md", must_exist = FALSE),
   condition = "condition",   # study-specific (e.g., "diet", "condition")
   group     = "module",      # study-specific (optional; set NULL if unused)
   entrykey  = "Founder",     # study-specific (optional)
-  dataset   = readRDS(FounderData::local_path("datasets.rds"))
+  dataset   = readRDS(foundr::foundr_local_path("datasets.rds"))
 )
 
 title <- "Founder Study Explorer"

@@ -6,25 +6,25 @@ nav_order: 1
 
 # Posit Connect Deployment
 
-Each study repository deploys a tiny Shiny bundle (`app.R`, `renv.lock`, `manifest.json`) to Posit Connect with **zero bundled data files**. All omics tables are fetched lazily from S3 via `FounderData` and cached on disk.
+Each study repository deploys a tiny Shiny bundle (`app.R`, `renv.lock`, `manifest.json`) to Posit Connect with **zero bundled data files**. All omics tables are fetched lazily from S3 via `foundr` + `dataStore` and cached on disk.
 
 ## Template File
 
 Copy [`app_template.R`](https://github.com/byandell-sysgen/FounderTools/blob/main/deploy/posit_connect/app_template.R) into your study repository's `deploy/<AppName>/app.R` and customize:
 
 - `title` — Study application title.
-- `customSettings` — Study-specific `condition`, optional `group`, optional `entrykey`, and `dataset` labels (loaded from `FounderData::local_path("datasets.rds")`).
+- `customSettings` — Study-specific `condition`, optional `group`, optional `entrykey`, and `dataset` labels (loaded from `foundr::foundr_local_path("datasets.rds")`).
 
 ## 1. Pin Dependencies (`renv` & `manifest.json`)
 
-Because `FounderData` declares `fst`, `data.table`, `paws.storage`, and `filelock` in `Imports`, `renv::snapshot()` and `rsconnect::writeManifest()` capture all S3/FST dependencies automatically:
+Because `foundr` imports `byandell/dataStore` (which declares `fst`, `data.table`, `paws.storage`, and `filelock` in `Imports`), `renv::snapshot()` and `rsconnect::writeManifest()` capture all S3/FST dependencies automatically:
 
 ```r
 # Inside deploy/<AppName>/
 renv::init()
-renv::install(c(
+pak::pak(c(
+  "byandell/dataStore",
   "byandell-sysgen/foundr",
-  "byandell-sysgen/FounderData",
   "byandell-sysgen/foundrShiny"
 ))
 renv::snapshot()

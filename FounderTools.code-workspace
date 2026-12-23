@@ -5,8 +5,8 @@
       "path": "."
     },
     {
-      "name": "FounderData",
-      "path": "../FounderData"
+      "name": "dataStore",
+      "path": "../../dataStore"
     },
     {
       "name": "foundr",
