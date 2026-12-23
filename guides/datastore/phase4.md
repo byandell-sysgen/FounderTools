@@ -11,6 +11,24 @@ As verified in [Prompt, Verification & Plan](plan.md#b-provenance-from-attielab-
 
 Phase 4 closes the loop by refactoring `AttieLab-QTL-Viewer` (and its companion deployment repo `AttieLab-QTL-Viewer-deployment`) to depend on [`byandell/dataStore`](https://github.com/byandell/dataStore), removing duplicated S3/cache/FST infrastructure while preserving **100% backward compatibility** with existing `QTLAPP_*` environment variables, `file_index.csv` paths, v4 fast-path prewarming, and correlation-matrix warmup.
 
+- [0. Benefits of Upgrade](#0benefits-of-upgrade)
+- [1. Coordination & Prerequisites](#1-coordination--prerequisites)
+- [2. Empirical Compatibility Shims (Zero Breaking Changes)](#2-empirical-compatibility-shims-zero-breaking-changes)
+- [3. File-by-File Refactoring Plan (`AttieLab-QTL-Viewer`)](#3-file-by-file-refactoring-plan-attielab-qtl-viewer)
+- [4. Deployment Repo Updates (`AttieLab-QTL-Viewer-deployment`)](#4-deployment-repo-updates-attielab-qtl-viewer-deployment)
+- [5. Verification Plan](#5-verification-plan)
+- [6. Execution Log](#6-execution-log)
+
+---
+
+## 0Benefits of Upgrade
+
+- **Reduced code to maintain in `qtlApp`**: Removes `R/s3_io.R` and `R/s3_cache.R` entirely and shrinks `R/config.R`, `R/data_source.R`, `R/fst_rows.R`, and `R/prewarm.R` to thin `qtlApp`-specific wrappers—offloading low-level S3 I/O, multi-process `filelock` caching, LRU eviction, ETag checking, and FST row-index generation to `byandell/dataStore`.
+- **Upgraded cache, validation & safety**: Replaces `qtlApp`'s list-based `.qtl_cache_index.rds` with `dataStore`'s `data.frame`-based `.datastore_cache_index.{rds,lock}` (atomic `.part.<pid>` downloads, retry backoff, and pinning), adds stricter env-var validation and `..` path-traversal rejection, and removes top-level `library(fst)` / `library(data.table)` side effects in `R/fst_rows.R`.
+- **Cleaner `qtlApp` dependencies**: Drops direct `paws.storage` and `filelock` imports from `qtlApp/DESCRIPTION`, keeping `qtlApp` focused on QTL visualization and analysis.
+- **Shared, unit-tested storage layer across Attie Lab apps**: Backed by `byandell/dataStore`'s 74 offline `testthat` tests (`0 errors | 0 warnings | 0 notes`); future bug fixes and performance improvements benefit both `AttieLab-QTL-Viewer` and the Founder suite (`foundr` / `foundrShiny`) from one maintained package.
+- **Zero disruption to existing deployments**: Keeps all `QTLAPP_*` Posit Connect / Docker **Vars**, `MINIVIEWER_DATA_ROOT` fallback, legacy `file_index.csv` paths, v4 fast-path prewarm skip, and correlation-matrix warmup intact.
+
 ---
 
 ## 1. Coordination & Prerequisites
@@ -19,9 +37,11 @@ Phase 4 closes the loop by refactoring `AttieLab-QTL-Viewer` (and its companion 
    - `AttieLab-QTL-Viewer` is a shared multi-author production repository (Kalynn Willis, Charles Opara, Brian Yandell, et al.). Develop on a dedicated branch (e.g., `refactor/use-datastore`) and coordinate review with the Attie Lab team before merging.
 2. **Upstream `byandell/dataStore` Ready**:
    - Confirm [`byandell/dataStore`](https://github.com/byandell/dataStore) is pushed to GitHub and installable via:
+
      ```bash
      Rscript -e 'pak::pak("byandell/dataStore")'
      ```
+
 3. **Call-Site Audit in `AttieLab-QTL-Viewer/R/`**:
    - Before deleting `R/s3_io.R` and `R/s3_cache.R`, grep `AttieLab-QTL-Viewer/R/` and `tests/` for any direct calls to `paws.storage::`, `filelock::`, `s3_head(`, `s3_get_to_path(`, `s3_list(`, `cache_get(`, `cache_put(`, `cache_pin(`, `cache_touch(`, or internal `.qtlapp_*` helpers.
 
@@ -43,16 +63,19 @@ Comparing `AttieLab-QTL-Viewer/R/` against `byandell/dataStore/R/` identified **
 ## 3. File-by-File Refactoring Plan (`AttieLab-QTL-Viewer`)
 
 ### A. `DESCRIPTION` & `NAMESPACE`
+
 - Add `dataStore` to `Imports` and `Remotes: byandell/dataStore`.
 - Remove direct `paws.storage` and `filelock` from `Imports` once the call-site audit confirms zero direct uses outside the deleted modules.
 - Re-export or keep `qtlApp`'s thin wrapper signatures (`qtl_config`, `qtl_config_refresh`, `local_path`, `data_exists`, `as_rel_key`, `create_fst_rows_index`, `prewarm_on_boot`) so external scripts and Shiny modules stay unchanged.
 
 ### B. Delete Duplicated Low-Level Modules
+
 - **Delete `R/s3_io.R`**: Replaced 100% by `dataStore::s3_head()`, `dataStore::s3_get_to_path()`, and `dataStore::s3_list()`.
 - **Delete `R/s3_cache.R`**: Replaced 100% by `dataStore`'s upgraded `data.frame`-based `.datastore_cache_index.{rds,lock}` LRU cache.
 - *(If any internal `qtlApp` caller invokes `s3_list()` or `s3_head()` directly, update it to `dataStore::s3_list(..., cfg = qtl_config())` / `dataStore::s3_head(..., cfg = qtl_config())`.)*
 
 ### C. Shrink Remaining Storage Modules to Thin Wrappers
+
 - **`R/config.R`**: Delegate to `dataStore::datastore_config(env_prefix = "QTLAPP")` and `dataStore::datastore_config_refresh(env_prefix = "QTLAPP")` while preserving `MINIVIEWER_DATA_ROOT`, `15 GB` default cache cap, `qtlapp_cache`, and `cfg$prewarm_enabled`.
 - **`R/data_source.R`**: Keep `.normalize_qtl_rel_key()` (stripping `/data/(dev|prod)/miniViewer_3.0/`) and delegate `local_path()`, `data_exists()`, and `as_rel_key()` to `dataStore::*` (mapping `NULL` → `NA_character_` when `must_exist = FALSE`).
 - **`R/fst_rows.R`**: Replace body of `create_fst_rows_index(fst_file_path)` with a delegation to `dataStore::create_fst_rows_index(fst_file_path, key_col = "Phenotype")` and remove top-level `library(fst)` / `library(data.table)` side effects.
@@ -77,9 +100,11 @@ Comparing `AttieLab-QTL-Viewer/R/` against `byandell/dataStore/R/` identified **
    - `create_fst_rows_index()` produces a valid `*_rows.fst` indexed by `Phenotype`.
    - `prewarm_on_boot()` respects `QTLAPP_PREWARM=false`, local-backend skip of S3 fetches, and v4 fast-path manifest skip.
 2. **Package Checks**:
+
    ```bash
    Rscript -e 'devtools::document(); devtools::test(); devtools::check()'
    ```
+
    Target: **0 errors, 0 new warnings**.
 3. **Local & S3 App Smoke Tests**:
    - `QTLAPP_DATA_BACKEND=local`: verify app boot, trait scan, peak/allele plots, and correlation warmup.
