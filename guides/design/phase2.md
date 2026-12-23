@@ -18,7 +18,7 @@ Keeping storage I/O and preprocessing in `FounderData` ensures:
 2. **Writer and reader stay version-locked**: `foundr_build_fst_store()` and `foundrStore()` / `get_trait_*()` evolve together in one package.
 3. **Non-Shiny consumers stay lightweight**: `foundrHarmony`, study harmonization pipelines, and Quarto/R analyses can build or query FST/S3 stores without pulling in `shiny`, `plotly`, `DT`, or `bslib`.
 
-*(See [design.md](./design.md), [S3 Bucket Layout & Config](../../storage/s3_layout.md), [Data Preparation & Sync](../../storage/data_prep.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide architecture and schema specs.)*
+*(See [plan.md](./plan.md), [S3 Bucket Layout & Config](../../storage/s3_layout.md), [Data Preparation & Sync](../../storage/data_prep.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide architecture and schema specs.)*
 
 ---
 

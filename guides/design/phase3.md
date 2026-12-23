@@ -17,7 +17,7 @@ Keeping `foundrShiny` strictly storage-agnostic ensures:
 2. **Seamless dual-mode operation**: both `foundrServer()` and direct `panelServer()` / standalone `*App()` callers accept either a `FounderData::foundrStore()` object (`foundr_store`) or legacy in-memory data frames/lists without changing existing module signatures.
 3. **Snappier UI**: boot reads only tiny pinned metadata (`manifest.csv`, `datasets.rds`, `terms_index.rds`, `timetraits_index.rds`), trait views read only contiguous FST row slices, and hot reactives use `shiny::bindCache()` and `shiny::debounce()`.
 
-*(See [design.md](./design.md), [phase2.md](./phase2.md), [Architecture & Data Flow](../../suite/architecture.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
+*(See [plan.md](./plan.md), [phase2.md](./phase2.md), [Architecture & Data Flow](../../suite/architecture.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
 
 ---
 

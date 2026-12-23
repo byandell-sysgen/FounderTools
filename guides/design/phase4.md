@@ -10,7 +10,7 @@ nav_order: 5
 > [!NOTE]
 > **Updated for `byandell/dataStore` + `byandell-sysgen/foundr`**: The initial local pilot (Section 7, 2026-12-22) was executed with the intermediate `FounderData` package. Following the [dataStore Refactor](../datastore/README.md), Sections 1–6 below use the current `byandell/dataStore` + `byandell-sysgen/foundr` APIs for the remaining S3 sync, benchmarks, and Posit Connect deployment (and as the template for Phase 5).
 
-Phase 4 validates the end-to-end study-repo workflow from [Design Plan Section 4](./design.md#4-generic-preprocessing--study-repo-workflow) on a compact pilot study—[`AttieLab-Systems-Genetics/FounderCalciumStudy`](https://github.com/AttieLab-Systems-Genetics/FounderCalciumStudy) (`calcium`, `protein`, `basal`; no WGCNA `Module.rds`)—before scaling up to the much larger multi-omics `FounderDietStudy` in Phase 5.
+Phase 4 validates the end-to-end study-repo workflow from [Design Plan Section 4](./plan.md#4-generic-preprocessing--study-repo-workflow) on a compact pilot study—[`AttieLab-Systems-Genetics/FounderCalciumStudy`](https://github.com/AttieLab-Systems-Genetics/FounderCalciumStudy) (`calcium`, `protein`, `basal`; no WGCNA `Module.rds`)—before scaling up to the much larger multi-omics `FounderDietStudy` in Phase 5.
 
 Executing the pilot on `FounderCalciumStudy` proves out four critical links in the architecture:
 1. **Generic FST store creation**: converting harmonized study RDS outputs into the standardized FST + `*_rows.fst` layout via `foundr::foundr_build_fst_store()` (backed by [`byandell/dataStore`](https://github.com/byandell/dataStore)) without requiring `foundrShiny` in the data-prep step.
@@ -18,7 +18,7 @@ Executing the pilot on `FounderCalciumStudy` proves out four critical links in t
 3. **Zero-data deployment bundle**: replacing bundled `.rds` files in `deploy/` with a parameterized `app.R` from [Posit Connect Deployment](../../deploy/posit_connect/README.md), `renv.lock`, and `manifest.json`.
 4. **Empirical parity & performance**: benchmarking startup time, peak RAM, and cold- vs. warm-cache latency against the legacy RDS deployment.
 
-*(See [design.md](./design.md), [dataStore Refactor](../datastore/README.md), [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/), [S3 Bucket Layout & Config](../../storage/s3_layout.md), [Data Preparation & Sync](../../storage/data_prep.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
+*(See [plan.md](./plan.md), [dataStore Refactor](../datastore/README.md), [AWS S3 Bucket Guide](https://byandell.github.io/DocumentTools/github/connect/s3bucket/), [S3 Bucket Layout & Config](../../storage/s3_layout.md), [Data Preparation & Sync](../../storage/data_prep.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
 
 ---
 
@@ -57,7 +57,7 @@ Before building the FST store or updating `app.R`, record the current study conf
 
 ## 3. Build & Validate the Local Staged FST Store
 
-Following the generic study-repo workflow in [Design Plan Section 4](./design.md#4-generic-preprocessing--study-repo-workflow) and [Data Preparation & Sync](../../storage/data_prep.md):
+Following the generic study-repo workflow in [Design Plan Section 4](./plan.md#4-generic-preprocessing--study-repo-workflow) and [Data Preparation & Sync](../../storage/data_prep.md):
 
 1. **Gitignore Staging & Secrets**:
    Ensure `FounderCalciumStudy/.gitignore` excludes:

@@ -3,7 +3,7 @@ title: "Migration Roadmap"
 nav_order: 4
 ---
 
-# 5-Phase Migration Roadmap
+# 6-Phase Migration Roadmap
 
 This roadmap coordinates the transition of the Founder suite from eager monolithic `.rds` loading to a shared S3/FST lazy data layer across `FounderTools`, `byandell/dataStore`, `foundr`, `foundrShiny`, `foundrHarmony`, and study repositories.
 
@@ -15,6 +15,7 @@ flowchart LR
   P2 --> P3["Phase 3: foundrShiny Migration"]
   P3 --> P4["Phase 4: FounderCalciumStudy Pilot"]
   P4 --> P5["Phase 5: FounderDietStudy Scale-Up"]
+  P5 --> P6["Phase 6: S3 & Posit Connect Rollout"]
 ```
 
 ## Phase 1: Scaffold `byandell-sysgen/FounderTools` Metarepo *(Completed)*
@@ -37,17 +38,19 @@ flowchart LR
 - Updated `foundrShiny` developer vignettes (`data_flow.Rmd`, `data_prep.Rmd`, `deploy.Rmd`) and `AGENTS.md` to reference `foundr` + `dataStore` and `FounderTools`.
 - **Verified**: `tests/testthat/test-founderdata-parity.R` (**27 passed, 0 failed**), standalone `*App()` smoke tests, `devtools::document()`, and `devtools::check(vignettes = FALSE)` (**0 errors, 0 warnings**). See [Phase 3 Guide](../guides/design/phase3.md) and [dataStore Phase 2 Guide](../guides/datastore/phase2.md).
 
-## Phase 4: Pilot Study Migration (`AttieLab-Systems-Genetics/FounderCalciumStudy`)
+## Phase 4: Pilot Study Migration (`AttieLab-Systems-Genetics/FounderCalciumStudy`) *(Local Complete; S3 Deferred to Phase 6)*
 
-- Run `foundr::foundr_build_fst_store()` on harmonized RDS outputs and sync to `s3://<SHARED_BUCKET>/FounderCalciumStudy/`.
-- Parameterize `FounderCalciumStudy/deploy/*/app.R` from [Posit Connect Deployment](../deploy/posit_connect/README.md) and test locally with both `FOUNDER_DATA_BACKEND=local` and `FOUNDER_DATA_BACKEND=s3`.
-- **Verify**: S3 connectivity (`s3_list()`, `s3_head()`, `local_path("manifest.csv")`), ETag refresh (`FOUNDER_ETAG_CHECK_MODE=always`), startup/RAM/latency benchmarks vs. legacy RDS, and Posit Connect / Docker deployment smoke test. See [Phase 4 Guide](../guides/design/phase4.md) for the detailed plan.
+- Built local staged FST store (`staging/FounderCalciumStudy/`, `9.2 MB`), migrated `deployCalcium/app.R` to `foundr` + `dataStore`, generated zero-data `manifest.json` (`340 KB`), and verified row-for-row local parity and benchmarks (boot `-34%`, cached queries `8×` faster). See [Phase 4 Guide](../guides/design/phase4.md).
 
-## Phase 5: Scale-Up Study Migration (`AttieLab-Systems-Genetics/FounderDietStudy`)
+## Phase 5: Scale-Up Study Migration (`AttieLab-Systems-Genetics/FounderDietStudy`) *(Local Complete; S3 Deferred to Phase 6)*
 
-- Apply the validated workflow to `FounderDietStudy` and `FounderLiverDietStudy`, exercising large omics datasets (`LivRna`, `LivMet`, `PlaMet0`, `PlaMet120`), lazy per-dataset `Module.rds`, time-series traits, and `FOUNDER_DATA_SUBSET`.
-- Optionally add `foundr` to `foundrHarmony` `Suggests` for direct FST store export via `foundr::foundr_build_fst_store()`.
-- **Verify**: Tab-by-tab parity (including **Contrasts → Module/Group** and **Times**) and memory/latency benchmarks locally (`FOUNDER_DATA_BACKEND=local`) and on Posit Connect (`s3`). See [Phase 5 Guide](../guides/design/phase5.md) for the local-first plan.
+- Built local staged FST store (`staging/FounderDietStudy/`, `681 MB` across 11 datasets including 19.84M-row `LivIso`, 8 lazy `Module.rds` WGCNA stores, and 3,245 indexed time traits), migrated `deploy/FounderDietStudy/app.R` (`deploy/FounderLiverDietStudy` deprecated), generated zero-data `manifest.json` (`360 KB`), and verified row-for-row parity, `FOUNDER_DATA_SUBSET`, and benchmarks (boot `38.6 s` → `0.75 s`, post-boot RSS `1,890 MB` → `211 MB`, first `LivRna` query `3,196 ms` → `50 ms`). See [Phase 5 Guide](../guides/design/phase5.md).
+
+## Phase 6: Shared S3 Rollout, Posit Connect Deployment & Suite Wrap-Up *(Pending Read-Only S3 Keys)*
+
+- Push upstream package/study commits and upload staged FST stores to shared S3 prefixes (`FounderCalciumStudy/` and `FounderDietStudy/`).
+- Verify S3 connectivity, `FOUNDER_ETAG_CHECK_MODE=always` refresh, `FOUNDER_CACHE_MAX_GB` LRU eviction, and cold/warm S3 benchmarks.
+- Configure Posit Connect **Vars**, publish both apps via git-backed `manifest.json`, optionally validate Docker & `foundrHarmony` `Suggests: foundr`, and update live app links across `FounderTools`. See [Phase 6 Guide](../guides/design/phase6.md).
 
 ## Related Pages
 

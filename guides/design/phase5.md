@@ -19,7 +19,7 @@ Unlike `FounderCalciumStudy`, `FounderDietStudy` exercises every remaining high-
 4. **Subset views without duplicating data (`FOUNDER_DATA_SUBSET`)**: validates serving `FounderLiverDietStudy` (or other focused apps) from the same FST store prefix.
 5. **Optional `foundrHarmony` integration**: optionally adding `foundr` to `foundrHarmony`'s `Suggests` for direct FST store export after harmonization.
 
-*(See [design.md](./design.md), [phase4.md](./phase4.md), [dataStore Refactor](../datastore/README.md), [Data Preparation & Sync](../../storage/data_prep.md), [S3 Bucket Layout & Config](../../storage/s3_layout.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
+*(See [plan.md](./plan.md), [phase4.md](./phase4.md), [phase6.md](./phase6.md), [dataStore Refactor](../datastore/README.md), [Data Preparation & Sync](../../storage/data_prep.md), [S3 Bucket Layout & Config](../../storage/s3_layout.md), and [Migration Roadmap](../../roadmap/README.md) for suite-wide context.)*
 
 ---
 
