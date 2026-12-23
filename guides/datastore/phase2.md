@@ -117,6 +117,23 @@ Target: **0 errors, 0 warnings**, and 100% parity tests passing.
 
 ---
 
-## 5. Next Steps (Deferred to Phase 3)
+## 5. Empirical Execution & Verification Log *(Completed)*
+
+- **`byandell-sysgen/foundr`**:
+  - Added `dataStore`, `data.table`, and `fst` to `Imports` (`Remotes: byandell/dataStore`), plus `testthat (>= 3.0.0)` and `withr` to `Suggests`.
+  - Added `R/foundr_config.R`, `R/build_fst_store.R`, `R/data_provider.R`, `inst/scripts/prepare_foundr_fst.R`, `tests/testthat.R`, `tests/testthat/test-foundr-store.R`, and updated `AGENTS.md`.
+  - Verified with `devtools::document()`, `devtools::test()` (**`[ FAIL 0 | WARN 0 | SKIP 0 | PASS 42 ]`**), and `devtools::check(vignettes = FALSE)` (**0 errors**, 0 new warnings; 4 pre-existing warnings in untouched files). Installed locally via `pak::local_install("../foundr", dependencies = FALSE)`.
+- **`byandell-sysgen/foundrShiny`**:
+  - Removed `FounderData` from `DESCRIPTION` (`Imports` and `Remotes`).
+  - Migrated all `FounderData::*` call sites across `R/*.R`, `inst/shinyApp/TraitData.R`, `tests/testthat/test-founderdata-parity.R`, `vignettes/devel_guide/*.Rmd`, and `AGENTS.md` to `foundr::*` (zero remaining `FounderData` references).
+  - Verified with `devtools::document()`, `devtools::test()` (**`[ FAIL 0 | WARN 7 | SKIP 0 | PASS 27 ]`**), and `devtools::check(vignettes = FALSE)` (**`0 errors ✔ | 0 warnings ✔ | 3 notes`**).
+- **`AttieLab-Systems-Genetics/FounderCalciumStudy`**:
+  - Updated `deployCalcium/app.R` and `scripts/build_fst_store.R` from `FounderData` to `foundr`.
+  - Verified local smoke test against `staging/FounderCalciumStudy`: `source("deployCalcium/app.R")$value` returned a valid `shiny.appobj` with `dataStore` loaded, `FounderData` unloaded, and datasets `calcium, protein, basal` resolved via `[dataStore:FOUNDER]`.
+  - *Pending manual step*: Commit & push `foundr` and `foundrShiny` to GitHub, then run `rsconnect::writeManifest("deployCalcium")` in `FounderCalciumStudy` so `manifest.json` records `byandell/dataStore` and drops `FounderData`.
+
+---
+
+## 6. Next Steps (Deferred to Phase 3)
 
 - **Phase 3 (Documentation & Cleanup)**: Update `FounderTools` (`suite/`, `storage/`, `deploy/`, `roadmap/`, `AGENTS.md`, `FounderTools.code-workspace`) and `AttieLabData` references using `check-links` and `refactor-docs` skills, run `scripts/check_links.py`, and archive `byandell-sysgen/FounderData` on GitHub.
