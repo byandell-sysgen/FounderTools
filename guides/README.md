@@ -10,7 +10,7 @@ Detailed architecture design notes and phase-by-phase implementation guides for 
 
 ## In This Section
 
-- [Design & Migration](design/README.md) — Original S3/FST architecture design plan and Phases 1–4 migration guides (`FounderTools`, `FounderData`, `foundrShiny`, `FounderCalciumStudy`).
+- [Design & Migration](design/README.md) — Original S3/FST architecture design plan and Phases 1–5 migration guides (`FounderTools`, `FounderData` → `dataStore` + `foundr`, `foundrShiny`, `FounderCalciumStudy`, `FounderDietStudy`).
 - [dataStore Refactor](datastore/README.md) — Verification, Option 1 architectural plan, and phase guides for extracting the generic S3/local/LRU/FST engine into `byandell/dataStore` and relocating Founder-specific store accessors into `foundr`.
 
 ## Related Sections

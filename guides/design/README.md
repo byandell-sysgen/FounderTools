@@ -19,6 +19,7 @@ Architecture design plan and phase-by-phase implementation guides for migrating 
 - [Phase 2: FounderData Package](phase2.md) — Building the intermediate `byandell-sysgen/FounderData` package (later split into `byandell/dataStore` and `byandell-sysgen/foundr`; see [dataStore Phase 1](../datastore/phase1.md) and [Phase 2](../datastore/phase2.md)).
 - [Phase 3: foundrShiny Migration](phase3.md) — Refactoring `byandell-sysgen/foundrShiny` to consume the lazy store with full legacy RDS compatibility (subsequently switched from `FounderData::*` to `foundr::*` in [dataStore Phase 2](../datastore/phase2.md)).
 - [Phase 4: FounderCalciumStudy Pilot](phase4.md) — Piloting FST store creation (`foundr` + `dataStore`), shared S3 sync, and zero-data deployment on `AttieLab-Systems-Genetics/FounderCalciumStudy`.
+- [Phase 5: FounderDietStudy Scale-Up](phase5.md) — Scaling up to multi-omics datasets, lazy `Module.rds`, time traits, and `FOUNDER_DATA_SUBSET` on `AttieLab-Systems-Genetics/FounderDietStudy` (structured into a local-first track and deferred S3/Connect track).
 
 ## Related Sections
 

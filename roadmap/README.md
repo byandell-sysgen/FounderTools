@@ -47,7 +47,7 @@ flowchart LR
 
 - Apply the validated workflow to `FounderDietStudy` and `FounderLiverDietStudy`, exercising large omics datasets (`LivRna`, `LivMet`, `PlaMet0`, `PlaMet120`), lazy per-dataset `Module.rds`, time-series traits, and `FOUNDER_DATA_SUBSET`.
 - Optionally add `foundr` to `foundrHarmony` `Suggests` for direct FST store export via `foundr::foundr_build_fst_store()`.
-- **Verify**: Tab-by-tab parity (including **Contrasts → Module/Group** and **Times**) and memory/latency benchmarks on Posit Connect.
+- **Verify**: Tab-by-tab parity (including **Contrasts → Module/Group** and **Times**) and memory/latency benchmarks locally (`FOUNDER_DATA_BACKEND=local`) and on Posit Connect (`s3`). See [Phase 5 Guide](../guides/design/phase5.md) for the local-first plan.
 
 ## Related Pages
 

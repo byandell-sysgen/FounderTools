@@ -18,6 +18,6 @@ Refactoring `byandell-sysgen/FounderData` by extracting its generic local/S3, mu
 
 ## Related Sections
 
-- [Design & Migration](../design/README.md) — Original S3/FST design plan and Phases 1–4 implementation guides.
+- [Design & Migration](../design/README.md) — Original S3/FST design plan and Phases 1–5 implementation guides.
 - [Architecture & Data Flow](../../suite/architecture.md) — Suite-wide package boundaries and data flow.
 - [S3 & FST Data Layer](../../storage/README.md) — Bucket layout, environment variables, and data preparation.
